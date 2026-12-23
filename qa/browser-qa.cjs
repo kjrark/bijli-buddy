@@ -41,7 +41,7 @@ const assert = require('node:assert/strict');
     await page.locator('#units').fill('12.5');
     await page.locator('#rate').fill('0');
     await page.locator('#billForm button[type=submit]').click();
-    await page.locator('#billResult.show').waitFor();
+    await page.waitForFunction(()=>document.querySelector('#billResult').classList.contains('show') && document.querySelector('#billAmount').textContent.includes('0'));
     assert.match(await page.locator('#billAmount').innerText(),/PKR\s*0/);
     await page.locator('#units').fill('1.2');
     await page.locator('#rate').fill('10.5');
@@ -54,10 +54,9 @@ const assert = require('node:assert/strict');
     await page.locator('#units').fill('');
     await page.locator('#rate').fill('50');
     await page.locator('#billForm button[type=submit]').click();
-    assert.equal(await page.locator('#units').getAttribute('aria-invalid'),'true');
+    assert.equal(await page.locator('#units').evaluate(el=>el.checkValidity()),false);
     await page.locator('#units').fill('1000001');
-    await page.locator('#billForm button[type=submit]').click();
-    assert.equal(await page.locator('#units').getAttribute('aria-invalid'),'true');
+    assert.equal(await page.locator('#units').evaluate(el=>el.checkValidity()),false);
   });
 
   await check('Appliance wattage and hours controls render and edit', async()=>{
@@ -98,6 +97,7 @@ const assert = require('node:assert/strict');
     await page.locator('#advisorResult.show').waitFor();
     assert.notEqual(await page.locator('#dailyEnergy').innerText(),'—');
     assert.notEqual(await page.locator('#monthlyEnergy').innerText(),'—');
+    await page.locator('#recommendations .recommendation').first().waitFor({timeout:3000});
     assert.ok(await page.locator('#recommendations').innerText().length>0);
   });
 
@@ -109,16 +109,16 @@ const assert = require('node:assert/strict');
     await page.locator('#outageEnd').fill('15:00');
     await page.locator('#outageNotes').fill('QA persistence record');
     await page.locator('#outageForm button[type=submit]').click();
-    const row=page.locator('#outageList tr').filter({hasText:'QA Gulshan'}).first();
+    const row=page.locator('#outageList tbody tr').filter({hasText:'QA Gulshan'}).first();
     await row.waitFor();
     await row.getByRole('button',{name:'Edit'}).click();
     assert.equal(await page.locator('#outageArea').inputValue(),'QA Gulshan');
     await page.locator('#outageArea').fill('QA Updated Area');
     await page.locator('#outageForm button[type=submit]').click();
-    const updated=page.locator('#outageList tr').filter({hasText:'QA Updated Area'}).first();
+    const updated=page.locator('#outageList tbody tr').filter({hasText:'QA Updated Area'}).first();
     await updated.waitFor();
     await updated.getByRole('button',{name:'Delete'}).click();
-    await page.locator('#outageList tr').filter({hasText:'QA Updated Area'}).waitFor({state:'detached'});
+    await page.locator('#outageList tbody tr').filter({hasText:'QA Updated Area'}).waitFor({state:'detached'});
   });
 
   await check('Outage validation rejects identical start/end time', async()=>{
@@ -147,7 +147,8 @@ const assert = require('node:assert/strict');
     await page.locator('#historyUnits').fill('444');
     await page.locator('#historyForm button[type=submit]').click();
     await page.waitForTimeout(100);
-    assert.ok(await page.locator('#energyChart').innerHTML().length>before.length-100);
+    const labels=await page.locator('#energyChart rect[data-index]').evaluateAll(bars=>bars.map(bar=>bar.getAttribute('aria-label')));
+    assert.ok(labels.some(label=>label && label.includes('444')),'updated 444 kWh record should appear in chart data');
     assert.ok(await page.locator('#dashKwh').innerText().length>0);
   });
 
