@@ -2851,9 +2851,9 @@ $("outageForm").addEventListener("submit",event=>{
     return;
   }
 
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) ||
-     !/^\\d{2}:\\d{2}$/.test(start) ||
-     !/^\\d{2}:\\d{2}$/.test(end)) {
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+     !/^\d{2}:\d{2}$/.test(start) ||
+     !/^\d{2}:\d{2}$/.test(end)) {
     showToast("Enter a valid date and 24-hour time.");
     return;
   }
