@@ -740,6 +740,145 @@ footer {
     scroll-behavior:auto!important;
   }
 }
+
+/* ==========================================
+   BIJLI BUDDY · PRODUCT DESIGN REFRESH
+   Design direction: calm, precise, local-first
+========================================== */
+:root {
+  --bg:#080f1c;
+  --sidebar:#0d1727;
+  --panel:#111f33;
+  --panel2:#172941;
+  --panel3:#0b1728;
+  --yellow:#f7d34b;
+  --yellow2:#ffe37b;
+  --text:#f4f7fb;
+  --muted:#9aa9bd;
+  --border:rgba(174,193,218,.13);
+  --radius:16px;
+  --shadow:0 16px 42px rgba(0,0,0,.16);
+}
+body {font-size:15px;letter-spacing:-.01em}
+.main {padding:34px 42px 58px;max-width:1800px}
+.topbar {margin-bottom:34px}
+.topbar h1 {font-size:clamp(24px,2vw,30px);letter-spacing:-1.1px}
+.topbar p {font-size:13px}
+.page-intro {margin-bottom:26px}
+.page-intro h2 {font-size:20px;letter-spacing:-.45px}
+.page-intro p {font-size:13px;line-height:1.7}
+.card {border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.10);padding:22px}
+.card-header h3 {font-size:14px}
+.card-header p {font-size:12px;line-height:1.55}
+.stat-card {padding:20px}
+.stat-label {font-size:11px}
+.stat-value {font-size:29px;letter-spacing:-1.2px}
+.stat-note {font-size:11px;line-height:1.6}
+.section-title {font-size:17px}
+.form-group label {font-size:12px}
+input,select,textarea {font-size:13px;padding:12px 13px;border-radius:10px}
+.form-help {font-size:11px;line-height:1.6}
+.btn {font-size:12px;padding:12px 17px;border-radius:10px;min-height:42px}
+.btn-sm {min-height:34px;padding:8px 11px}
+.demo-tag,.user-tag,.success-tag,.warning-tag {font-size:10px}
+.insight-item {padding:14px;border:1px solid rgba(255,255,255,.035)}
+.insight-item h4,.recommendation h4 {font-size:12px}
+.insight-item p,.recommendation p {font-size:11px;line-height:1.65}
+.banner {padding:17px 18px}
+.banner strong {font-size:12px}
+.banner p {font-size:11px;line-height:1.7}
+.appliance {padding:16px;border-radius:13px}
+.appliance-name {font-size:12px}
+.appliance input {font-size:12px;padding:10px}
+.appliance-energy {font-size:11px}
+.mini-stat {padding:15px}
+.mini-stat span {font-size:10px}
+.mini-stat strong {font-size:20px}
+.recommendation {padding:16px;border-radius:12px}
+th {font-size:10px}
+td {font-size:11px}
+.empty-state h3 {font-size:14px}
+.empty-state p {font-size:12px}
+.about-hero {padding:34px;border-radius:18px}
+.about-hero h2 {font-size:30px;line-height:1.15}
+.about-hero p {font-size:14px}
+.about-card h3 {font-size:14px}
+.about-card p,.problem-list li {font-size:12px;line-height:1.75}
+.sidebar {background:#0c1626}
+.brand {padding-bottom:38px}
+.nav-btn {font-size:13px;min-height:44px;border-radius:10px}
+.nav-btn.active {background:rgba(247,211,75,.10)}
+.nav-icon {font-size:18px}
+.status-tag {font-size:10px;padding:8px 12px}
+.chart-area {height:270px}
+.chart-area svg rect:focus {stroke:var(--yellow);stroke-width:3;outline:none}
+button:disabled {opacity:.55;cursor:not-allowed;transform:none!important}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"] {border-color:var(--red)}
+.toast {font-size:12px;padding:14px 18px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+dialog.bb-dialog {
+  width:min(480px,calc(100vw - 28px));
+  margin:auto;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:0;
+  color:var(--text);
+  background:var(--panel);
+  box-shadow:0 28px 90px rgba(0,0,0,.55);
+}
+dialog.bb-dialog::backdrop {background:rgba(2,8,18,.76);backdrop-filter:blur(5px)}
+.bb-dialog-inner {padding:24px}
+.bb-dialog-head {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.bb-dialog-head h3 {font-size:18px;letter-spacing:-.4px}
+.bb-dialog-head p {font-size:12px;color:var(--muted);margin-top:5px}
+.bb-dialog-close {border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:9px;width:36px;height:36px;font-size:18px}
+.bb-dialog-actions {display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:20px}
+.bb-dialog .form-group {margin-bottom:14px}
+@media(max-width:1150px) {
+  .main {padding:28px 26px 48px}
+  .stats-grid {gap:12px}
+}
+@media(max-width:760px) {
+  .sidebar {padding:8px 10px;gap:7px}
+  .brand {padding:0 4px;gap:7px}
+  .brand-icon {width:34px;height:34px}
+  .brand-name {font-size:14px}
+  .brand-sub {font-size:7px;letter-spacing:.6px}
+  .nav-list {gap:4px;min-width:0}
+  .nav-btn {font-size:10px;padding:9px 10px;min-height:40px}
+  .main {margin-top:62px;padding:22px 16px 42px}
+  .topbar {align-items:flex-start;margin-bottom:25px}
+  .topbar h1 {font-size:22px}
+  .topbar p {font-size:11px}
+  .page-intro h2 {font-size:18px}
+  .page-intro p {font-size:12px}
+  .card {padding:17px}
+  .chart-area {height:230px}
+  .about-hero {padding:24px}
+  .about-hero h2 {font-size:25px}
+}
+@media(max-width:520px) {
+  .sidebar {padding:7px 8px}
+  .brand {gap:5px}
+  .brand-icon {width:30px;height:30px;font-size:19px}
+  .brand-name {font-size:12px}
+  .brand-sub {font-size:6px}
+  .nav-btn {padding:8px 7px;font-size:9px;gap:4px}
+  .nav-icon {font-size:13px}
+  .main {margin-top:54px;padding:18px 13px 34px}
+  .topbar h1 {font-size:20px}
+  .stats-grid {gap:9px}
+  .stat-card {padding:13px}
+  .stat-value {font-size:21px}
+  .stat-note {font-size:9px}
+  .chart-area {height:210px}
+  .card {padding:15px}
+  .about-hero h2 {font-size:22px}
+  .bb-dialog-inner {padding:19px}
+}
+@media(prefers-reduced-motion:reduce) {
+  dialog.bb-dialog::backdrop {backdrop-filter:none}
+}
+
 </style>
 </head>
 
@@ -2005,6 +2144,10 @@ function renderAppliances() {
     wattInput.value=appliance.watts;
     wattInput.setAttribute("aria-label",appliance.name+" power in watts");
 
+    wattLabel.htmlFor="appliance-watts-"+appliance.id;
+    wattInput.id="appliance-watts-"+appliance.id;
+    wattGroup.append(wattLabel,wattInput);
+
     wattInput.addEventListener("change",()=>{
       const value=Number(wattInput.value);
 
@@ -2036,6 +2179,10 @@ function renderAppliances() {
     hoursInput.step="0.25";
     hoursInput.value=appliance.hours;
     hoursInput.setAttribute("aria-label",appliance.name+" daily operating hours");
+
+    hoursLabel.htmlFor="appliance-hours-"+appliance.id;
+    hoursInput.id="appliance-hours-"+appliance.id;
+    hoursGroup.append(hoursLabel,hoursInput);
 
     hoursInput.addEventListener("change",()=>{
       const value=Number(hoursInput.value);
@@ -2084,64 +2231,119 @@ function renderAppliances() {
   });
 }
 
-/* Add custom appliance */
+/* Add custom appliance — accessible in-app form, no browser prompts */
 
-$("addApplianceBtn").addEventListener("click",()=>{
+function openApplianceDialog() {
   if(data.appliances.length>=100) {
     showToast("Maximum appliance limit reached.");
     return;
   }
 
-  const name=prompt("Enter appliance name:");
+  let dialog=$("applianceDialog");
 
-  if(name===null) return;
+  if(!dialog) {
+    dialog=document.createElement("dialog");
+    dialog.id="applianceDialog";
+    dialog.className="bb-dialog";
+    dialog.setAttribute("aria-labelledby","applianceDialogTitle");
+    dialog.innerHTML=`
+      <form id="newApplianceForm" class="bb-dialog-inner">
+        <div class="bb-dialog-head">
+          <div>
+            <h3 id="applianceDialogTitle">Add an appliance</h3>
+            <p>Enter the details from your appliance label or manual.</p>
+          </div>
+          <button class="bb-dialog-close" type="button" id="closeApplianceDialog" aria-label="Close dialog">×</button>
+        </div>
+        <div class="form-group">
+          <label for="newApplianceName">Appliance name</label>
+          <input id="newApplianceName" type="text" maxlength="60" placeholder="e.g. Water dispenser" required>
+        </div>
+        <div class="form-group">
+          <label for="newApplianceWatts">Power rating (watts)</label>
+          <input id="newApplianceWatts" type="number" min="0" max="100000" step="any" placeholder="e.g. 300" required>
+        </div>
+        <div class="form-group">
+          <label for="newApplianceHours">Operating hours per day</label>
+          <input id="newApplianceHours" type="number" min="0" max="24" step="0.25" placeholder="e.g. 4" required>
+        </div>
+        <p class="form-help">Consumption is estimated from wattage × daily hours. Actual use may vary.</p>
+        <div class="bb-dialog-actions">
+          <button class="btn btn-secondary" type="button" id="cancelApplianceDialog">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add appliance</button>
+        </div>
+      </form>
+    `;
+    document.body.appendChild(dialog);
 
-  const cleanName=name.trim();
+    const closeDialog=()=>dialog.close();
+    $("closeApplianceDialog").addEventListener("click",closeDialog);
+    $("cancelApplianceDialog").addEventListener("click",closeDialog);
 
-  if(!cleanName || cleanName.length>60) {
-    showToast("Enter a name between 1 and 60 characters.");
-    return;
+    dialog.addEventListener("click",event=>{
+      if(event.target===dialog) dialog.close();
+    });
+
+    dialog.addEventListener("close",()=>{
+      $("newApplianceForm").reset();
+    });
+
+    $("newApplianceForm").addEventListener("submit",event=>{
+      event.preventDefault();
+
+      const name=$("newApplianceName").value.trim();
+      const wattsRaw=$("newApplianceWatts").value;
+      const hoursRaw=$("newApplianceHours").value;
+      const watts=Number(wattsRaw);
+      const hours=Number(hoursRaw);
+
+      if(!name || name.length>60) {
+        showToast("Enter an appliance name between 1 and 60 characters.");
+        $("newApplianceName").focus();
+        return;
+      }
+
+      if(wattsRaw.trim()==="" || !Number.isFinite(watts) || watts<0 || watts>100000) {
+        showToast("Enter a wattage between 0 and 100,000.");
+        $("newApplianceWatts").focus();
+        return;
+      }
+
+      if(hoursRaw.trim()==="" || !Number.isFinite(hours) || hours<0 || hours>24) {
+        showToast("Enter daily operating hours between 0 and 24.");
+        $("newApplianceHours").focus();
+        return;
+      }
+
+      if(data.appliances.length>=100) {
+        showToast("Maximum appliance limit reached.");
+        dialog.close();
+        return;
+      }
+
+      data.appliances.push({
+        id:makeId(),
+        name,
+        icon:"🔌",
+        watts,
+        hours,
+        demo:false
+      });
+
+      saveData();
+      renderAppliances();
+      renderDashboard();
+      $("advisorResult").classList.remove("show");
+      dialog.close();
+      showToast("Appliance added to your household profile.");
+    });
   }
 
-  const wattsRaw=prompt("Enter appliance power rating in Watts:");
+  dialog.showModal();
+  $("newApplianceName").focus();
+}
 
-  if(wattsRaw===null) return;
-
-  const watts=Number(wattsRaw);
-
-  if(wattsRaw.trim()==="" || !Number.isFinite(watts) ||
-     watts<0 || watts>100000) {
-    showToast("Enter valid wattage.");
-    return;
-  }
-
-  const hoursRaw=prompt("Enter daily operating hours (0–24):");
-
-  if(hoursRaw===null) return;
-
-  const hours=Number(hoursRaw);
-
-  if(hoursRaw.trim()==="" || !Number.isFinite(hours) ||
-     hours<0 || hours>24) {
-    showToast("Enter valid daily operating hours.");
-    return;
-  }
-
-  data.appliances.push({
-    id:makeId(),
-    name:cleanName,
-    icon:"🔌",
-    watts,
-    hours,
-    demo:false
-  });
-
-  saveData();
-  renderAppliances();
-  renderDashboard();
-
-  showToast("New appliance added.");
-});
+$("addApplianceBtn").addEventListener("click",openApplianceDialog);
 
 /* ==========================================
    7. RULE-BASED ENERGY ADVISOR
@@ -2646,6 +2848,18 @@ $("outageForm").addEventListener("submit",event=>{
 
   if(!date || !area || !start || !end) {
     showToast("Complete all required outage fields.");
+    return;
+  }
+
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+     !/^\d{2}:\d{2}$/.test(start) ||
+     !/^\d{2}:\d{2}$/.test(end)) {
+    showToast("Enter a valid date and 24-hour time.");
+    return;
+  }
+
+  if(data.outages.length>=500 && !editingId) {
+    showToast("Maximum of 500 personal outage records reached.");
     return;
   }
 
