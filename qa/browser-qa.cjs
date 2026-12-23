@@ -98,7 +98,8 @@ const assert = require('node:assert/strict');
     assert.notEqual(await page.locator('#dailyEnergy').innerText(),'—');
     assert.notEqual(await page.locator('#monthlyEnergy').innerText(),'—');
     await page.locator('#recommendations .recommendation').first().waitFor({timeout:3000});
-    assert.ok(await page.locator('#recommendations').innerText().length>0);
+    const recommendationText=await page.locator('#recommendations').evaluate(el=>el.textContent.trim());
+    assert.ok(recommendationText.length>0,'at least one recommendation should contain text');
   });
 
   await check('Outage record create, edit, update and delete', async()=>{
@@ -127,8 +128,10 @@ const assert = require('node:assert/strict');
     await page.locator('#outageStart').fill('10:00');
     await page.locator('#outageEnd').fill('10:00');
     await page.locator('#outageForm button[type=submit]').click();
-    assert.match(await page.locator('#toast').innerText(),/identical/i);
-    assert.equal(await page.locator('#outageList').innerText().includes('QA Invalid'),false);
+    const toastText=await page.locator('#toast').innerText();
+    assert.match(toastText,/identical/i);
+    const listText=await page.locator('#outageList').innerText();
+    assert.equal(listText.includes('QA Invalid'),false);
   });
 
   await check('Outage record persists after page refresh', async()=>{
@@ -149,7 +152,7 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(100);
     const labels=await page.locator('#energyChart rect[data-index]').evaluateAll(bars=>bars.map(bar=>bar.getAttribute('aria-label')));
     assert.ok(labels.some(label=>label && label.includes('444')),'updated 444 kWh record should appear in chart data');
-    assert.ok(await page.locator('#dashKwh').innerText().length>0);
+    assert.equal(await page.locator('#energyChart rect[data-index]').count(),6);
   });
 
   await check('Responsive layout at tablet, mobile and narrow widths', async()=>{
