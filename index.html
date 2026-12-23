@@ -5,518 +5,740 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1220">
-<title>Bijli Buddy | Smart Home Energy Assistant</title>
+<meta name="description" content="Bijli Buddy helps Karachi households understand electricity consumption, estimate bills, improve appliance efficiency and record power outages.">
+<title>Bijli Buddy — Smart Home Energy Assistant</title>
 
 <style>
 :root {
-  --bg: #0b1220;
-  --sidebar: #101a2b;
-  --panel: #142136;
-  --panel2: #192941;
-  --yellow: #facc15;
-  --yellow-light: #fde047;
-  --text: #f3f6fc;
-  --muted: #94a3b8;
-  --green: #4ade80;
-  --red: #fb7185;
-  --border: rgba(255,255,255,.08);
+  --bg:#0b1220;
+  --sidebar:#101a2b;
+  --panel:#142136;
+  --panel2:#192941;
+  --panel3:#0e1a2d;
+  --yellow:#facc15;
+  --yellow2:#fde047;
+  --text:#f3f6fc;
+  --muted:#94a3b8;
+  --green:#4ade80;
+  --red:#fb7185;
+  --blue:#60a5fa;
+  --border:rgba(255,255,255,.085);
+  --radius:15px;
+  --shadow:0 12px 35px rgba(0,0,0,.12);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  min-height: 100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  min-height:100vh;
 }
 
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-
-.app {
-  display: flex;
-  min-height: 100vh;
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:2px solid var(--yellow);
+  outline-offset:3px;
 }
+
+.app {min-height:100vh}
 
 .sidebar {
-  width: 245px;
-  background: var(--sidebar);
-  border-right: 1px solid var(--border);
-  padding: 27px 17px;
-  position: fixed;
-  inset: 0 auto 0 0;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
+  width:252px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:20;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  padding:26px 16px 18px;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 0 9px 35px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 9px 34px;
 }
 
 .brand-icon {
-  width: 39px;
-  height: 39px;
-  background: var(--yellow);
-  color: #111827;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 23px;
-  font-weight: 900;
+  height:40px;
+  width:40px;
+  flex-shrink:0;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:var(--yellow);
+  color:#101827;
+  font-size:25px;
+  font-weight:900;
 }
 
-.brand h2 { font-size: 19px; letter-spacing: -.6px; }
-.brand span { color: var(--yellow); }
+.brand-name {font-size:19px;font-weight:850;letter-spacing:-.7px}
+.brand-name span {color:var(--yellow)}
+.brand-sub {font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:1px}
 
 .nav-label {
-  font-size: 10px;
-  color: #718096;
-  letter-spacing: 1.5px;
-  font-weight: 800;
-  padding: 0 12px;
-  margin-bottom: 12px;
+  color:#64748b;
+  font-size:9px;
+  letter-spacing:1.6px;
+  font-weight:800;
+  padding:0 12px;
+  margin-bottom:12px;
 }
+
+.nav-list {display:grid;gap:5px}
 
 .nav-btn {
-  width: 100%;
-  padding: 12px 13px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  border-radius: 9px;
-  text-align: left;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 5px;
-  font-size: 13px;
-  transition: .2s;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  border-radius:9px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  width:100%;
+  font-size:12px;
+  transition:background .18s,color .18s;
+  position:relative;
 }
 
-.nav-btn:hover, .nav-btn.active {
-  background: rgba(250,204,21,.12);
-  color: var(--yellow);
+.nav-btn:hover {background:rgba(255,255,255,.045);color:white}
+
+.nav-btn.active {
+  color:var(--yellow);
+  background:rgba(250,204,21,.105);
+  font-weight:750;
 }
 
-.nav-btn .ico { width: 20px; font-size: 17px; }
-
-.sidebar-bottom {
-  margin-top: auto;
-  padding: 15px;
-  background: var(--panel);
-  border-radius: 12px;
-  border: 1px solid var(--border);
+.nav-btn.active:before {
+  content:"";
+  width:3px;
+  position:absolute;
+  left:0;
+  top:9px;
+  bottom:9px;
+  background:var(--yellow);
+  border-radius:4px;
 }
 
-.sidebar-bottom p { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.nav-icon {width:20px;text-align:center;font-size:17px}
+
+.sidebar-spacer {flex:1}
+
+.sidebar-note {
+  padding:15px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--panel);
+}
+
+.sidebar-note strong {font-size:11px;color:var(--yellow)}
+.sidebar-note p {font-size:10px;color:var(--muted);margin-top:5px;line-height:1.6}
+
+.sidebar-footer {
+  font-size:9px;
+  color:#64748b;
+  padding:17px 8px 0;
+}
 
 .main {
-  margin-left: 245px;
-  width: calc(100% - 245px);
-  padding: 29px 38px 50px;
-  max-width: 1600px;
+  margin-left:252px;
+  min-height:100vh;
+  padding:29px 39px 50px;
+  max-width:1700px;
 }
 
 .topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:30px;
 }
 
-.topbar h1 { font-size: 24px; letter-spacing: -.7px; }
-.topbar p { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.topbar h1 {font-size:25px;letter-spacing:-.8px;font-weight:800}
+.topbar p {font-size:11px;color:var(--muted);margin-top:4px}
 
-.demo-tag {
-  background: rgba(250,204,21,.12);
-  color: var(--yellow);
-  border: 1px solid rgba(250,204,21,.2);
-  padding: 7px 11px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 800;
-  white-space: nowrap;
+.top-actions {display:flex;align-items:center;gap:10px}
+
+.status-tag {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 11px;
+  border:1px solid rgba(250,204,21,.2);
+  background:rgba(250,204,21,.09);
+  border-radius:30px;
+  color:var(--yellow);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.5px;
+  white-space:nowrap;
 }
 
-.page { display: none; }
-.page.active { display: block; animation: appear .25s ease; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+.status-dot {
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--yellow);
 }
+
+.page {display:none}
+.page.active {display:block;animation:fade .2s ease}
+
+@keyframes fade {
+  from {opacity:.65;transform:translateY(4px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.page-intro {margin-bottom:22px}
+.page-intro h2 {font-size:17px;font-weight:750}
+.page-intro p {font-size:11px;color:var(--muted);margin-top:5px}
 
 .section-title {
-  font-size: 17px;
-  margin-bottom: 17px;
-  font-weight: 700;
+  font-size:15px;
+  font-weight:750;
+  margin-bottom:15px;
 }
 
-.muted { color: var(--muted); }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-bottom: 26px;
-}
+.muted {color:var(--muted)}
+.small {font-size:10px}
+.yellow {color:var(--yellow)}
 
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 21px;
-  min-width: 0;
-}
-
-.stat-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.stat-icon {
-  width: 37px;
-  height: 37px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: rgba(250,204,21,.12);
-  color: var(--yellow);
-  font-size: 18px;
-}
-
-.stat-label { font-size: 12px; color: var(--muted); }
-.stat-value { font-size: 29px; font-weight: 800; letter-spacing: -1px; }
-.stat-unit { font-size: 12px; color: var(--muted); margin-left: 4px; }
-.stat-note { font-size: 10px; color: var(--muted); margin-top: 10px; }
-
-.grid-main {
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 18px;
-  margin-bottom: 24px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  min-width:0;
+  box-shadow:var(--shadow);
 }
 
 .card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
 }
 
-.card-header h3 { font-size: 14px; }
-.card-header p { color: var(--muted); font-size: 11px; margin-top: 5px; }
+.card-header h3 {font-size:13px;font-weight:750}
+.card-header p {font-size:10px;color:var(--muted);margin-top:4px}
 
-select, input {
-  background: #0d192b;
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 11px 12px;
-  border-radius: 8px;
-  width: 100%;
-  outline: none;
+.demo-tag,.user-tag,.success-tag,.warning-tag {
+  display:inline-block;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.4px;
+  padding:5px 8px;
+  border-radius:6px;
+  white-space:nowrap;
 }
 
-input:focus, select:focus { border-color: var(--yellow); }
-
-select { cursor: pointer; }
-
-.chart-wrap {
-  width: 100%;
-  height: 240px;
-  position: relative;
+.demo-tag {
+  background:rgba(250,204,21,.1);
+  color:var(--yellow);
+  border:1px solid rgba(250,204,21,.2);
 }
 
-.chart-wrap svg { width: 100%; height: 100%; overflow: visible; }
-
-.chart-label {
-  fill: #94a3b8;
-  font-size: 10px;
+.user-tag {
+  background:rgba(96,165,250,.1);
+  color:var(--blue);
+  border:1px solid rgba(96,165,250,.2);
 }
 
-.legend {
-  display: flex;
-  gap: 15px;
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 13px;
+.success-tag {background:rgba(74,222,128,.1);color:var(--green)}
+.warning-tag {background:rgba(251,113,133,.1);color:var(--red)}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:20px;
 }
 
-.legend span::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--yellow);
-  border-radius: 2px;
-  margin-right: 6px;
+.stat-card {padding:18px}
+
+.stat-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:18px;
 }
 
-.legend span:last-child::before { background: #64748b; }
+.stat-label {font-size:10px;color:var(--muted);font-weight:650}
 
-.quick-panel { display: flex; flex-direction: column; gap: 12px; }
-
-.quick-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px;
-  background: var(--panel2);
-  border-radius: 10px;
+.stat-icon {
+  height:34px;
+  width:34px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:rgba(250,204,21,.11);
+  color:var(--yellow);
+  font-size:16px;
 }
 
-.quick-item .q-icon { font-size: 20px; }
-.quick-item h4 { font-size: 12px; margin-bottom: 4px; }
-.quick-item p { color: var(--muted); font-size: 10px; line-height: 1.5; }
-
-.info-banner {
-  background: rgba(250,204,21,.07);
-  border: 1px solid rgba(250,204,21,.2);
-  border-radius: 12px;
-  padding: 17px;
-  display: flex;
-  gap: 12px;
-  margin-top: 17px;
+.stat-value {
+  font-size:26px;
+  font-weight:850;
+  letter-spacing:-1px;
+  overflow-wrap:anywhere;
 }
 
-.info-banner strong { font-size: 12px; color: var(--yellow); }
-.info-banner p { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 5px; }
+.stat-unit {font-size:10px;color:var(--muted);margin-left:5px}
+.stat-note {font-size:9px;color:var(--muted);margin-top:8px;line-height:1.5}
 
-.form-card { max-width: 760px; }
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(260px,.85fr);
+  gap:17px;
+  margin-bottom:18px;
+}
 
-.form-group { margin-bottom: 18px; }
+.chart-area {height:250px;width:100%;position:relative}
+.chart-area svg {width:100%;height:100%;overflow:visible}
+.chart-area svg rect {cursor:pointer;transition:opacity .15s}
+.chart-area svg rect:hover {opacity:.7}
+
+.chart-legend {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:9px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.legend-dot {width:8px;height:8px;border-radius:3px;background:var(--yellow)}
+
+.insight-list {display:grid;gap:10px}
+
+.insight-item {
+  display:flex;
+  gap:11px;
+  padding:12px;
+  background:var(--panel2);
+  border-radius:10px;
+}
+
+.insight-icon {font-size:18px}
+.insight-item h4 {font-size:11px;margin-bottom:3px}
+.insight-item p {font-size:10px;color:var(--muted);line-height:1.5}
+
+.banner {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  border:1px solid rgba(250,204,21,.2);
+  background:rgba(250,204,21,.055);
+  border-radius:12px;
+  padding:15px 17px;
+  margin-top:17px;
+}
+
+.banner-icon {font-size:19px}
+.banner strong {font-size:11px;color:var(--yellow)}
+.banner p {font-size:10px;color:var(--muted);line-height:1.65;margin-top:4px}
+
+.two-column {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.form-card {max-width:850px}
+
+.form-group {margin-bottom:16px;min-width:0}
+
 .form-group label {
-  display: block;
-  font-size: 12px;
-  color: #cbd5e1;
-  margin-bottom: 8px;
-  font-weight: 600;
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  color:#cbd5e1;
+  margin-bottom:7px;
 }
 
-.form-help { font-size: 10px; color: var(--muted); margin-top: 6px; }
-
-.primary-btn {
-  background: var(--yellow);
-  color: #111827;
-  border: 0;
-  padding: 12px 19px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 800;
-  transition: .2s;
+input,select,textarea {
+  width:100%;
+  border:1px solid var(--border);
+  background:var(--panel3);
+  color:var(--text);
+  padding:11px 12px;
+  border-radius:8px;
+  outline:none;
+  font-size:12px;
+  min-width:0;
+  transition:border .15s,background .15s;
 }
 
-.primary-btn:hover { background: var(--yellow-light); transform: translateY(-1px); }
+input:focus,select:focus,textarea:focus {border-color:var(--yellow)}
+input::placeholder,textarea::placeholder {color:#64748b}
+input:disabled {opacity:.6;cursor:not-allowed}
+textarea {resize:vertical;min-height:75px}
 
-.secondary-btn {
-  background: var(--panel2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 11px;
+.form-help {font-size:9px;color:var(--muted);margin-top:5px;line-height:1.5}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  font-size:11px;
+  font-weight:800;
+  transition:background .16s,transform .16s,border .16s;
 }
+
+.btn:active {transform:scale(.98)}
+
+.btn-primary {background:var(--yellow);color:#101827}
+.btn-primary:hover {background:var(--yellow2);transform:translateY(-1px)}
+
+.btn-secondary {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+
+.btn-secondary:hover {border-color:rgba(250,204,21,.4)}
+
+.btn-danger {
+  color:var(--red);
+  background:rgba(251,113,133,.08);
+  border:1px solid rgba(251,113,133,.15);
+}
+
+.btn-sm {padding:7px 10px;font-size:10px}
 
 .result-box {
-  margin-top: 22px;
-  background: rgba(250,204,21,.08);
-  border: 1px solid rgba(250,204,21,.22);
-  padding: 19px;
-  border-radius: 12px;
-  display: none;
+  display:none;
+  margin-top:20px;
+  padding:18px;
+  border-radius:12px;
+  background:rgba(250,204,21,.065);
+  border:1px solid rgba(250,204,21,.22);
 }
 
-.result-box.show { display: block; }
+.result-box.show {display:block}
+.result-amount {font-size:28px;font-weight:850;color:var(--yellow);margin:8px 0}
+.result-box p {font-size:10px;color:var(--muted);line-height:1.7}
 
-.result-amount {
-  font-size: 29px;
-  font-weight: 800;
-  color: var(--yellow);
-  margin: 10px 0;
+.breakdown {
+  display:grid;
+  gap:9px;
+  margin:14px 0;
+  padding:13px;
+  background:rgba(0,0,0,.16);
+  border-radius:9px;
 }
 
-.result-box p { font-size: 11px; color: var(--muted); line-height: 1.7; }
+.breakdown-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:10px;
+}
+
+.breakdown-row strong {color:var(--text)}
 
 .appliance-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
 
 .appliance {
-  background: var(--panel2);
-  padding: 15px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--panel2);
 }
 
-.appliance-head {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 13px;
+.appliance-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:12px;
 }
 
-.appliance-head strong { font-size: 12px; }
-.appliance-head span { font-size: 18px; }
+.appliance-name {font-size:11px;font-weight:750}
+.appliance-emoji {font-size:19px}
 
-.appliance small { font-size: 10px; color: var(--muted); }
+.appliance .form-group {margin-bottom:11px}
+.appliance .form-group:last-child {margin-bottom:0}
+
+.appliance input {padding:9px;font-size:11px}
+
+.appliance-energy {
+  font-size:10px;
+  color:var(--yellow);
+  margin-top:10px;
+}
+
+.advisor-summary {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:15px 0;
+}
+
+.mini-stat {
+  background:var(--panel2);
+  border-radius:10px;
+  padding:13px;
+}
+
+.mini-stat strong {display:block;font-size:18px;margin-top:5px}
+.mini-stat span {font-size:9px;color:var(--muted)}
 
 .recommendation {
-  border: 1px solid var(--border);
-  background: var(--panel2);
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 11px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin-top:10px;
 }
 
-.recommendation h4 { font-size: 12px; margin-bottom: 6px; }
-.recommendation p { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.recommendation h4 {font-size:11px;margin-bottom:6px}
+.recommendation p {font-size:10px;color:var(--muted);line-height:1.65}
+.rec-reason {margin-top:6px;color:#cbd5e1!important}
 
-.rec-icon { color: var(--yellow); margin-right: 6px; }
-
-.outage-list { display: grid; gap: 12px; }
-
-.outage {
-  background: var(--panel2);
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
+.consumption-track {
+  height:6px;
+  background:#293950;
+  border-radius:8px;
+  overflow:hidden;
+  margin-top:8px;
 }
 
-.outage h4 { font-size: 12px; margin-bottom: 5px; }
-.outage p { font-size: 10px; color: var(--muted); line-height: 1.6; }
-
-.demo-label {
-  color: var(--yellow);
-  font-size: 9px;
-  border: 1px solid rgba(250,204,21,.2);
-  padding: 4px 7px;
-  border-radius: 5px;
-  white-space: nowrap;
+.consumption-fill {
+  height:100%;
+  background:var(--yellow);
+  border-radius:8px;
 }
 
-.delete-btn {
-  color: var(--red);
-  background: transparent;
-  border: 0;
-  font-size: 11px;
-  padding: 7px;
+.table-wrap {overflow-x:auto}
+
+table {width:100%;border-collapse:collapse;text-align:left;min-width:600px}
+
+th {
+  font-size:9px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.7px;
+  font-weight:750;
+  padding:12px 10px;
+  border-bottom:1px solid var(--border);
 }
 
-.empty {
-  text-align: center;
-  color: var(--muted);
-  padding: 30px 10px;
-  font-size: 12px;
+td {
+  padding:14px 10px;
+  font-size:10px;
+  border-bottom:1px solid var(--border);
+  color:#dbe4f0;
 }
+
+tbody tr:hover {background:rgba(255,255,255,.018)}
+
+.actions {display:flex;gap:6px;align-items:center}
+
+.empty-state {
+  text-align:center;
+  padding:34px 16px;
+  color:var(--muted);
+}
+
+.empty-state .empty-icon {font-size:27px;margin-bottom:9px}
+.empty-state h3 {font-size:12px;color:var(--text);margin-bottom:5px}
+.empty-state p {font-size:10px;line-height:1.6}
+
+.outage-cards {display:grid;gap:10px}
+
+.outage-card {
+  padding:15px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+
+.outage-card h4 {font-size:12px;margin-bottom:5px}
+.outage-card p {font-size:10px;color:var(--muted);line-height:1.6}
+.outage-actions {display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+
+.about-hero {
+  padding:28px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#172944,#101c30);
+  border:1px solid var(--border);
+  margin-bottom:17px;
+}
+
+.about-hero .hero-symbol {font-size:32px;color:var(--yellow);margin-bottom:12px}
+.about-hero h2 {font-size:25px;letter-spacing:-.8px;margin-bottom:10px}
+.about-hero p {font-size:12px;color:#b4c2d5;line-height:1.85;max-width:760px}
 
 .about-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
 }
 
-.about-card h3 { font-size: 14px; margin-bottom: 10px; }
-.about-card p { font-size: 12px; line-height: 1.8; color: var(--muted); }
+.about-card h3 {font-size:12px;margin-bottom:8px}
+.about-card p {font-size:10px;color:var(--muted);line-height:1.75}
+
+.problem-list {padding-left:17px;margin-top:9px}
+.problem-list li {font-size:10px;color:var(--muted);margin:7px 0;line-height:1.6}
+
+.divider {height:1px;background:var(--border);margin:17px 0}
+
+.settings-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.settings-row h3 {font-size:12px}
+.settings-row p {font-size:10px;color:var(--muted);margin-top:4px}
 
 .toast {
-  position: fixed;
-  bottom: 24px;
-  right: 25px;
-  background: #1e293b;
-  color: white;
-  border: 1px solid var(--yellow);
-  padding: 13px 18px;
-  border-radius: 9px;
-  font-size: 12px;
-  z-index: 100;
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: .25s;
+  position:fixed;
+  bottom:22px;
+  right:24px;
+  max-width:min(380px,calc(100vw - 32px));
+  padding:13px 17px;
+  background:#1e293b;
+  border:1px solid rgba(250,204,21,.45);
+  border-radius:9px;
+  color:white;
+  font-size:11px;
+  z-index:100;
+  opacity:0;
+  transform:translateY(9px);
+  pointer-events:none;
+  transition:opacity .2s,transform .2s;
 }
 
-.toast.show { opacity: 1; transform: translateY(0); }
+.toast.show {opacity:1;transform:translateY(0)}
+
+.loading {
+  opacity:.6;
+  pointer-events:none;
+}
 
 footer {
-  color: #64748b;
-  font-size: 10px;
-  margin-top: 32px;
-  text-align: center;
-  line-height: 1.8;
+  margin-top:30px;
+  text-align:center;
+  font-size:9px;
+  color:#64748b;
+  line-height:1.8;
 }
 
-@media(max-width: 1000px) {
-  .grid-main { grid-template-columns: 1fr; }
+@media(max-width:1150px) {
+  .stats-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashboard-grid {grid-template-columns:1fr}
 }
 
-@media(max-width: 720px) {
+@media(max-width:760px) {
   .sidebar {
-    width: 100%;
-    height: auto;
-    bottom: auto;
-    right: 0;
-    padding: 10px 12px;
-    flex-direction: row;
-    align-items: center;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+    width:100%;
+    height:auto;
+    inset:0 0 auto;
+    padding:9px 10px;
+    flex-direction:row;
+    align-items:center;
+    border-right:0;
+    border-bottom:1px solid var(--border);
   }
 
-  .brand { padding: 0 5px; flex: 1; }
-  .brand h2 { font-size: 15px; }
-  .brand-icon { width: 33px; height: 33px; font-size: 19px; }
-  .nav-label, .sidebar-bottom { display: none; }
+  .brand {padding:0 5px;gap:7px;flex-shrink:0}
+  .brand-icon {width:32px;height:32px;font-size:20px;border-radius:9px}
+  .brand-name {font-size:14px}
+  .brand-sub {font-size:7px}
 
-  .nav-menu {
-    display: flex;
-    overflow-x: auto;
-    gap: 3px;
-    max-width: 65%;
+  .sidebar-spacer,.sidebar-note,.sidebar-footer,.nav-label {display:none}
+
+  .nav-list {
+    display:flex;
+    flex:1;
+    gap:3px;
+    overflow-x:auto;
+    scrollbar-width:none;
   }
+
+  .nav-list::-webkit-scrollbar {display:none}
 
   .nav-btn {
-    width: auto;
-    white-space: nowrap;
-    padding: 9px;
-    margin: 0;
-    font-size: 10px;
-    gap: 5px;
+    width:auto;
+    flex-shrink:0;
+    padding:9px 8px;
+    font-size:9px;
+    gap:5px;
+    white-space:nowrap;
   }
 
-  .nav-btn .ico { width: auto; }
+  .nav-icon {width:auto;font-size:14px}
+  .nav-btn.active:before {display:none}
+
   .main {
-    margin: 60px 0 0;
-    width: 100%;
-    padding: 22px 16px 40px;
+    margin:59px 0 0;
+    width:100%;
+    padding:22px 15px 38px;
   }
 
-  .topbar { margin-bottom: 24px; }
-  .topbar h1 { font-size: 20px; }
-  .stats { grid-template-columns: 1fr; gap: 10px; }
-  .card { padding: 16px; }
-  .appliance-grid, .about-grid { grid-template-columns: 1fr; }
-  .chart-wrap { height: 190px; }
-  .demo-tag { font-size: 9px; padding: 6px 8px; }
+  .topbar {margin-bottom:23px}
+  .topbar h1 {font-size:20px}
+  .topbar p {font-size:10px}
+  .status-tag {font-size:8px;padding:6px 8px}
+  .card {padding:15px}
+  .dashboard-grid {grid-template-columns:1fr}
+  .two-column {grid-template-columns:1fr}
+  .about-grid {grid-template-columns:1fr}
 }
 
-@media(max-width: 390px) {
-  .nav-btn { font-size: 9px; padding: 7px; }
-  .brand h2 { font-size: 13px; }
-  .brand { gap: 6px; }
+@media(max-width:520px) {
+  .stats-grid {grid-template-columns:1fr 1fr;gap:9px}
+  .stat-card {padding:13px}
+  .stat-value {font-size:21px}
+  .stat-label {font-size:9px}
+  .stat-note {font-size:8px}
+  .stat-icon {height:29px;width:29px;font-size:14px}
+  .appliance-grid {grid-template-columns:1fr}
+  .advisor-summary {grid-template-columns:1fr 1fr}
+  .top-actions .status-tag {display:none}
+  .chart-area {height:205px}
+  .about-hero {padding:20px}
+  .about-hero h2 {font-size:21px}
+  .outage-card {align-items:flex-start;flex-direction:column}
+  .outage-actions {width:100%}
+  .btn {font-size:10px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 </head>
@@ -525,152 +747,258 @@ footer {
 
 <div class="app">
 
+<!-- SIDEBAR -->
+
 <aside class="sidebar">
   <div class="brand">
     <div class="brand-icon">ϟ</div>
-    <h2>Bijli <span>Buddy</span></h2>
+    <div>
+      <div class="brand-name">Bijli <span>Buddy</span></div>
+      <div class="brand-sub">SMART HOME ENERGY</div>
+    </div>
   </div>
 
-  <div class="nav-menu">
-    <div class="nav-label">MAIN MENU</div>
-    <button class="nav-btn active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
-    <button class="nav-btn" data-page="calculator"><span class="ico">₹</span> Bill Calculator</button>
-    <button class="nav-btn" data-page="advisor"><span class="ico">✦</span> Energy Advisor</button>
-    <button class="nav-btn" data-page="outages"><span class="ico">◷</span> Load Shedding</button>
-    <button class="nav-btn" data-page="about"><span class="ico">ⓘ</span> About</button>
+  <div class="nav-label">WORKSPACE</div>
+
+  <nav class="nav-list" aria-label="Main navigation">
+    <button class="nav-btn active" data-page="dashboard">
+      <span class="nav-icon">▦</span>Dashboard
+    </button>
+    <button class="nav-btn" data-page="calculator">
+      <span class="nav-icon">₨</span>Bill Calculator
+    </button>
+    <button class="nav-btn" data-page="advisor">
+      <span class="nav-icon">✦</span>Energy Advisor
+    </button>
+    <button class="nav-btn" data-page="outages">
+      <span class="nav-icon">◷</span>Load Shedding
+    </button>
+    <button class="nav-btn" data-page="about">
+      <span class="nav-icon">ⓘ</span>About
+    </button>
+  </nav>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="sidebar-note">
+    <strong>⚡ POWER AT HOME</strong>
+    <p>Understand your usage. Estimate your costs. Make smarter energy decisions.</p>
   </div>
 
-  <div class="sidebar-bottom">
-    <p>⚡ <strong style="color:var(--yellow)">Save energy.</strong><br>Make smarter household electricity decisions.</p>
-  </div>
+  <div class="sidebar-footer">Bijli Buddy · CodeStorm Karachi 2026</div>
 </aside>
+
+<!-- MAIN CONTENT -->
 
 <main class="main">
 
 <header class="topbar">
   <div>
     <h1 id="pageTitle">Energy Dashboard</h1>
-    <p>Smart electricity management for Karachi households</p>
+    <p id="pageSubtitle">Your household electricity overview</p>
   </div>
-  <span class="demo-tag">● DEMO ENVIRONMENT</span>
+  <div class="top-actions">
+    <span class="status-tag"><span class="status-dot"></span> DEMO / LOCAL MODE</span>
+  </div>
 </header>
 
-<!-- DASHBOARD -->
+<!-- ================= DASHBOARD ================= -->
 
 <section class="page active" id="dashboard">
 
-  <h2 class="section-title">Your Energy Overview</h2>
+  <div class="page-intro">
+    <h2>Welcome to your energy overview.</h2>
+    <p>Monitor estimated consumption and understand your household energy costs.</p>
+  </div>
 
-  <div class="stats">
+  <div class="stats-grid">
 
-    <div class="card">
-      <div class="stat-top">
+    <article class="card stat-card">
+      <div class="stat-head">
         <span class="stat-label">Monthly Consumption</span>
-        <div class="stat-icon">⚡</div>
+        <span class="stat-icon">⚡</span>
       </div>
-      <div><span class="stat-value" id="dashKwh">350</span><span class="stat-unit">kWh</span></div>
-      <p class="stat-note">Illustrative monthly household estimate</p>
-    </div>
+      <div><span class="stat-value" id="dashKwh">—</span><span class="stat-unit">kWh</span></div>
+      <p class="stat-note">Calculated from your appliance usage</p>
+    </article>
 
-    <div class="card">
-      <div class="stat-top">
+    <article class="card stat-card">
+      <div class="stat-head">
         <span class="stat-label">Estimated Monthly Bill</span>
-        <div class="stat-icon">₨</div>
+        <span class="stat-icon">₨</span>
       </div>
-      <div><span class="stat-value" id="dashBill">17,500</span><span class="stat-unit">PKR</span></div>
-      <p class="stat-note">Demo rate: PKR 50 per kWh</p>
-    </div>
+      <div><span class="stat-value" id="dashBill">—</span></div>
+      <p class="stat-note">Before taxes and additional charges</p>
+    </article>
 
-    <div class="card">
-      <div class="stat-top">
-        <span class="stat-label">Appliances Monitored</span>
-        <div class="stat-icon">⌘</div>
+    <article class="card stat-card">
+      <div class="stat-head">
+        <span class="stat-label">Appliances</span>
+        <span class="stat-icon">⌘</span>
       </div>
-      <div><span class="stat-value" id="dashAppliances">5</span><span class="stat-unit">devices</span></div>
-      <p class="stat-note">Example household appliance list</p>
-    </div>
+      <div><span class="stat-value" id="dashAppliances">—</span><span class="stat-unit">devices</span></div>
+      <p class="stat-note">Saved household appliance profiles</p>
+    </article>
+
+    <article class="card stat-card">
+      <div class="stat-head">
+        <span class="stat-label">Highest Consumer</span>
+        <span class="stat-icon">↗</span>
+      </div>
+      <div><span class="stat-value" id="dashHighest" style="font-size:16px">—</span></div>
+      <p class="stat-note" id="dashHighestNote">Based on estimated daily usage</p>
+    </article>
 
   </div>
 
-  <div class="grid-main">
+  <div class="dashboard-grid">
 
-    <div class="card">
+    <article class="card">
       <div class="card-header">
         <div>
           <h3>Monthly Energy Consumption</h3>
-          <p>Sample household consumption data</p>
+          <p>Historical examples and your current estimated usage</p>
         </div>
-        <span class="demo-label">DEMO DATA</span>
+        <span class="demo-tag">MIXED DATA</span>
       </div>
 
-      <div class="chart-wrap">
-        <svg id="energyChart" viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-label="Monthly energy consumption bar chart"></svg>
+      <div class="chart-area">
+        <svg id="energyChart" viewBox="0 0 650 250"
+          preserveAspectRatio="none" role="img"
+          aria-label="Monthly electricity consumption chart">
+        </svg>
       </div>
 
-      <div class="legend">
-        <span>Consumption (kWh)</span>
+      <div class="chart-legend">
+        <span class="legend-dot"></span>
+        Consumption in kWh
+        <span style="margin-left:auto;color:var(--muted)">Select a bar for details</span>
       </div>
-    </div>
 
-    <div class="card">
+      <div id="chartDetail" class="small muted" style="margin-top:12px">
+        Select a chart bar to inspect its value.
+      </div>
+    </article>
+
+    <article class="card">
       <div class="card-header">
         <div>
           <h3>Energy Insights</h3>
-          <p>Quick household information</p>
+          <p>Useful household information</p>
         </div>
       </div>
 
-      <div class="quick-panel">
-        <div class="quick-item">
-          <span class="q-icon">❄️</span>
+      <div class="insight-list">
+        <div class="insight-item">
+          <span class="insight-icon">❄️</span>
           <div>
             <h4>Cooling Appliances</h4>
-            <p>Air conditioning can contribute significantly to household electricity usage.</p>
+            <p>Air conditioning can be a major contributor to household electricity consumption.</p>
           </div>
         </div>
 
-        <div class="quick-item">
-          <span class="q-icon">💡</span>
+        <div class="insight-item">
+          <span class="insight-icon">💡</span>
           <div>
-            <h4>Lighting</h4>
-            <p>LED lighting can help reduce electricity consumption.</p>
+            <h4>Efficient Lighting</h4>
+            <p>LED bulbs generally use less electricity than traditional incandescent bulbs.</p>
           </div>
         </div>
 
-        <div class="quick-item">
-          <span class="q-icon">🔌</span>
+        <div class="insight-item">
+          <span class="insight-icon">🔌</span>
           <div>
-            <h4>Standby Power</h4>
-            <p>Switch off devices when they are not needed.</p>
+            <h4>Standby Consumption</h4>
+            <p>Switch off devices when they are not needed to avoid unnecessary usage.</p>
           </div>
         </div>
       </div>
-    </div>
+    </article>
 
   </div>
 
-  <div class="info-banner">
-    <span style="font-size:22px">💡</span>
+  <div class="two-column">
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Monthly Data Management</h3>
+          <p>Add or update a historical consumption record.</p>
+        </div>
+        <span class="user-tag">YOUR DATA</span>
+      </div>
+
+      <form id="historyForm">
+        <div class="form-group">
+          <label for="historyMonth">Consumption Month</label>
+          <input type="month" id="historyMonth" required>
+        </div>
+
+        <div class="form-group">
+          <label for="historyUnits">Consumption (kWh)</label>
+          <input type="number" id="historyUnits" min="0" max="1000000" step="any"
+            placeholder="e.g. 420" required>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Save Monthly Record</button>
+      </form>
+
+      <p class="form-help">The current month's chart value is calculated from your appliance inputs. Historical records are saved separately.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Dashboard Settings</h3>
+          <p>Set the illustrative rate used in the dashboard.</p>
+        </div>
+      </div>
+
+      <form id="settingsForm">
+        <div class="form-group">
+          <label for="dashboardRate">Your Estimated Rate (PKR / kWh)</label>
+          <input id="dashboardRate" type="number" min="0" max="100000"
+            step="any" required>
+        </div>
+
+        <button class="btn btn-secondary" type="submit">Save Rate</button>
+      </form>
+
+      <div class="banner">
+        <span class="banner-icon">ⓘ</span>
+        <div>
+          <strong>Rate transparency</strong>
+          <p>This is a user-entered estimate, not an official Karachi electricity tariff. Enter the applicable rate from your own bill.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="banner">
+    <span class="banner-icon">💡</span>
     <div>
-      <strong>Smart Energy Tip</strong>
-      <p>Try setting your air conditioner to a comfortable temperature and keep doors and windows closed while cooling. Actual savings depend on the appliance and household conditions.</p>
+      <strong>Smart energy tip</strong>
+      <p>Review your appliance operating hours regularly. Small changes in daily usage can make a difference to monthly electricity consumption.</p>
     </div>
   </div>
 
-  <footer>Bijli Buddy · Demonstration dashboard · Not connected to K-Electric or any utility provider.</footer>
 </section>
 
-<!-- CALCULATOR -->
+<!-- ================= BILL CALCULATOR ================= -->
 
 <section class="page" id="calculator">
 
-  <h2 class="section-title">Electricity Bill Calculator</h2>
+  <div class="page-intro">
+    <h2>Electricity Bill Calculator</h2>
+    <p>Estimate your household energy cost using your own consumption and electricity rate.</p>
+  </div>
 
   <div class="card form-card">
     <div class="card-header">
       <div>
-        <h3>Estimate Your Electricity Costs</h3>
-        <p>Enter your monthly usage and electricity rate.</p>
+        <h3>Calculate Your Estimated Bill</h3>
+        <p>Enter the figures from your electricity usage or bill.</p>
       </div>
       <span class="stat-icon">₨</span>
     </div>
@@ -679,747 +1007,1744 @@ footer {
 
       <div class="form-group">
         <label for="units">Monthly Electricity Consumption (kWh)</label>
-        <input id="units" type="number" min="0" step="any" placeholder="e.g. 350" required>
+        <input id="units" type="number" min="0" max="1000000"
+          step="any" placeholder="e.g. 350" required>
       </div>
 
       <div class="form-group">
         <label for="rate">Electricity Rate (PKR per kWh)</label>
-        <input id="rate" type="number" min="0" step="any" placeholder="e.g. 50" required>
-        <p class="form-help">Enter the rate applicable to your own bill. PKR 50 is only a demonstration value.</p>
+        <input id="rate" type="number" min="0" max="100000"
+          step="any" placeholder="e.g. 50" required>
+        <p class="form-help">Use the applicable rate shown on your own electricity bill. No official tariff is built into this calculator.</p>
       </div>
 
-      <button class="primary-btn" type="submit">Calculate Electricity Bill →</button>
+      <button class="btn btn-primary" type="submit" id="calculateBtn">
+        Calculate Estimated Cost →
+      </button>
 
     </form>
 
     <div class="result-box" id="billResult" aria-live="polite">
-      <span class="stat-label">Estimated Electricity Cost</span>
+      <span class="stat-label">Estimated Electricity Energy Cost</span>
       <div class="result-amount" id="billAmount">PKR 0</div>
-      <p id="billBreakdown"></p>
-      <p style="margin-top:10px;color:var(--yellow)">⚠ This estimate excludes taxes, fuel adjustments, fixed charges, duties, surcharges and other additional fees.</p>
+
+      <div class="breakdown">
+        <div class="breakdown-row">
+          <span class="muted">Monthly consumption</span>
+          <strong id="breakUnits">—</strong>
+        </div>
+        <div class="breakdown-row">
+          <span class="muted">Entered rate</span>
+          <strong id="breakRate">—</strong>
+        </div>
+        <div class="breakdown-row">
+          <span class="muted">Calculation</span>
+          <strong id="breakFormula">—</strong>
+        </div>
+        <div class="divider"></div>
+        <div class="breakdown-row">
+          <strong>Estimated total</strong>
+          <strong class="yellow" id="breakTotal">—</strong>
+        </div>
+      </div>
+
+      <p>⚠ This calculation represents estimated energy charges only. It excludes taxes, surcharges, fuel price adjustments, fixed charges, duties, meter charges and other applicable fees. Your actual bill may differ.</p>
     </div>
   </div>
 
-  <footer>Enter your actual applicable rate for a more useful estimate.</footer>
+  <div class="banner">
+    <span class="banner-icon">ⓘ</span>
+    <div>
+      <strong>How the calculator works</strong>
+      <p>Estimated cost = Monthly electricity consumption (kWh) × User-entered rate (PKR/kWh). It does not apply official tariff slabs or calculate a complete utility invoice.</p>
+    </div>
+  </div>
+
 </section>
 
-<!-- ADVISOR -->
+<!-- ================= ENERGY ADVISOR ================= -->
 
 <section class="page" id="advisor">
 
-  <h2 class="section-title">Smart Energy Advisor</h2>
+  <div class="page-intro">
+    <h2>Smart Energy Advisor</h2>
+    <p>Understand which household appliances use the most energy and where efficiency improvements may help.</p>
+  </div>
 
   <div class="card">
+
     <div class="card-header">
       <div>
-        <h3>Household Appliance Analysis</h3>
-        <p>Adjust the usage of your household appliances below.</p>
+        <h3>Household Appliance Profiles</h3>
+        <p>Edit wattage and daily operating hours to reflect your actual household.</p>
       </div>
-      <span class="stat-icon">✦</span>
+      <span class="user-tag">EDITABLE</span>
     </div>
 
-    <p class="muted" style="font-size:11px;margin-bottom:17px;line-height:1.6">
-      Enter the estimated hours each appliance operates per day. Appliance power ratings are illustrative defaults and can be edited.
-    </p>
+    <div class="banner" style="margin-top:0;margin-bottom:18px">
+      <span class="banner-icon">ⓘ</span>
+      <div>
+        <strong>Estimated appliance consumption</strong>
+        <p>Energy is estimated as watts × daily operating hours ÷ 1,000. Actual consumption can differ because of appliance cycling, standby usage and variable power demand.</p>
+      </div>
+    </div>
 
     <div class="appliance-grid" id="applianceGrid"></div>
 
-    <div style="margin-top:20px">
-      <button class="primary-btn" id="analyzeBtn" type="button">Analyze My Energy Usage →</button>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:17px">
+      <button class="btn btn-primary" id="analyzeBtn" type="button">Analyze My Usage →</button>
+      <button class="btn btn-secondary" id="addApplianceBtn" type="button">+ Add Appliance</button>
     </div>
 
     <div class="result-box" id="advisorResult">
-      <h3 style="font-size:15px;margin-bottom:9px">Your Energy Analysis</h3>
-      <div class="result-amount" id="dailyEnergy">0 kWh/day</div>
-      <p id="monthlyEnergy"></p>
 
-      <h3 style="font-size:13px;margin-top:23px;margin-bottom:10px">Personalized Recommendations</h3>
+      <h3 style="font-size:14px">Your Household Energy Analysis</h3>
+
+      <div class="advisor-summary">
+        <div class="mini-stat">
+          <span>Daily consumption</span>
+          <strong id="dailyEnergy">—</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Monthly consumption</span>
+          <strong id="monthlyEnergy">—</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Estimated cost</span>
+          <strong id="advisorCost">—</strong>
+        </div>
+      </div>
+
+      <h3 style="font-size:12px;margin:20px 0 12px">Appliance Consumption Breakdown</h3>
+      <div id="consumptionBreakdown"></div>
+
+      <h3 style="font-size:12px;margin:22px 0 10px">Personalized Recommendations</h3>
       <div id="recommendations"></div>
+
     </div>
+
   </div>
 
-  <div class="info-banner">
-    <span style="font-size:22px">✦</span>
+  <div class="banner">
+    <span class="banner-icon">✦</span>
     <div>
-      <strong>How does this advisor work?</strong>
-      <p>Bijli Buddy uses a transparent, rule-based analysis of appliance power ratings and estimated operating hours. It is not a machine-learning or generative AI model. Results are estimates, not smart-meter readings.</p>
+      <strong>Transparent recommendation engine</strong>
+      <p>Bijli Buddy uses a rule-based JavaScript system that evaluates your appliance inputs and applies predefined energy-efficiency rules. It is not a machine-learning model, generative AI system or connected smart meter.</p>
     </div>
   </div>
 
 </section>
 
-<!-- LOAD SHEDDING -->
+<!-- ================= LOAD SHEDDING ================= -->
 
 <section class="page" id="outages">
 
-  <h2 class="section-title">Load-Shedding Tracker</h2>
+  <div class="page-intro">
+    <h2>Load-Shedding Tracker</h2>
+    <p>Maintain your household's own electricity outage history and schedules.</p>
+  </div>
 
-  <div class="card form-card" style="margin-bottom:22px">
+  <div class="two-column">
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3 id="outageFormTitle">Add Outage Record</h3>
+          <p>Enter the outage information you want to save.</p>
+        </div>
+        <span class="stat-icon">◷</span>
+      </div>
+
+      <form id="outageForm">
+
+        <input type="hidden" id="editingOutageId">
+
+        <div class="form-group">
+          <label for="outageDate">Date</label>
+          <input type="date" id="outageDate" required>
+        </div>
+
+        <div class="form-group">
+          <label for="outageArea">Neighborhood / Area</label>
+          <input type="text" id="outageArea" maxlength="80"
+            placeholder="e.g. Gulshan-e-Iqbal" required>
+        </div>
+
+        <div class="two-column" style="gap:10px">
+          <div class="form-group">
+            <label for="outageStart">Start Time</label>
+            <input type="time" id="outageStart" required>
+          </div>
+          <div class="form-group">
+            <label for="outageEnd">End Time</label>
+            <input type="time" id="outageEnd" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="outageNotes">Additional Notes</label>
+          <textarea id="outageNotes" maxlength="300"
+            placeholder="Optional household observations..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" type="submit" id="saveOutageBtn">Save Record</button>
+          <button class="btn btn-secondary" type="button" id="cancelEditBtn" hidden>Cancel Edit</button>
+        </div>
+
+        <p class="form-help">If the end time is earlier than the start time, the record is treated as an overnight outage.</p>
+      </form>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Tracker Information</h3>
+          <p>Understand the scope of these records.</p>
+        </div>
+      </div>
+
+      <div class="insight-list">
+        <div class="insight-item">
+          <span class="insight-icon">📍</span>
+          <div>
+            <h4>Neighborhood Records</h4>
+            <p>Record the area where you personally experienced or observed an outage.</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <span class="insight-icon">🗓️</span>
+          <div>
+            <h4>Personal History</h4>
+            <p>Review saved outage dates and times from your own records.</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <span class="insight-icon">🔒</span>
+          <div>
+            <h4>Local Storage</h4>
+            <p>Records stay in this browser unless the user clears browser data.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner">
+        <span class="banner-icon">⚠</span>
+        <div>
+          <strong>Not an official outage feed</strong>
+          <p>Bijli Buddy does not access K-Electric systems or verify outage reports. All sample schedules are fictional demonstrations.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <article class="card" style="margin-top:17px">
     <div class="card-header">
       <div>
-        <h3>Add an Outage Schedule</h3>
-        <p>Record electricity outages reported or experienced by your household.</p>
+        <h3>Saved Outage Records</h3>
+        <p>Demonstration entries and your own saved records.</p>
       </div>
-      <span class="stat-icon">◷</span>
+      <span class="user-tag" id="outageCount">0 RECORDS</span>
     </div>
 
-    <form id="outageForm">
+    <div id="outageList"></div>
+  </article>
 
-      <div class="form-group">
-        <label for="outageDate">Date</label>
-        <input type="date" id="outageDate" required>
-      </div>
-
-      <div class="form-group">
-        <label for="outageArea">Area / Neighborhood</label>
-        <input id="outageArea" type="text" placeholder="e.g. Gulshan-e-Iqbal" maxlength="80" required>
-      </div>
-
-      <div class="form-group">
-        <label for="outageStart">Outage Start Time</label>
-        <input type="time" id="outageStart" required>
-      </div>
-
-      <div class="form-group">
-        <label for="outageEnd">Outage End Time</label>
-        <input type="time" id="outageEnd" required>
-      </div>
-
-      <div class="form-group">
-        <label for="outageNotes">Additional Notes (Optional)</label>
-        <input id="outageNotes" type="text" placeholder="e.g. Household observation" maxlength="150">
-      </div>
-
-      <button class="primary-btn" type="submit">Save Outage Schedule +</button>
-    </form>
-  </div>
-
-  <div class="card">
-    <div class="card-header">
-      <div>
-        <h3>Saved Outage Schedules</h3>
-        <p>Your personal records and demonstration entries.</p>
-      </div>
-      <span class="demo-label">LOCAL RECORDS</span>
-    </div>
-
-    <div class="outage-list" id="outageList"></div>
-  </div>
-
-  <div class="info-banner">
-    <span style="font-size:22px">ⓘ</span>
-    <div>
-      <strong>Important Notice</strong>
-      <p>This is a personal outage-recording tool. Demonstration schedules are fictional examples and do not represent actual Karachi load-shedding timings or official K-Electric announcements.</p>
-    </div>
-  </div>
 </section>
 
-<!-- ABOUT -->
+<!-- ================= ABOUT ================= -->
 
 <section class="page" id="about">
 
-  <h2 class="section-title">About Bijli Buddy</h2>
+  <div class="page-intro">
+    <h2>About Bijli Buddy</h2>
+    <p>Power at Home — A household energy awareness solution for Karachi.</p>
+  </div>
 
-  <div class="card" style="margin-bottom:18px">
-    <div style="font-size:32px;color:var(--yellow);margin-bottom:12px">ϟ</div>
-    <h2 style="font-size:25px;margin-bottom:12px">Smarter Energy. Better Living.</h2>
-    <p class="muted" style="font-size:13px;line-height:1.9;max-width:720px">
-      Bijli Buddy is a smart home energy assistant designed to help households in Karachi, Pakistan understand their electricity consumption, estimate their electricity expenses, identify opportunities to save energy, and keep track of power outages.
+  <div class="about-hero">
+    <div class="hero-symbol">ϟ</div>
+    <h2>Smarter Energy.<br>Better Household Decisions.</h2>
+    <p>
+      Bijli Buddy is a browser-based Smart Home Energy Assistant created for
+      the CodeStorm Karachi 2026 "Bijli Buddy – Power at Home" challenge.
+      It aims to make household electricity consumption easier to understand
+      through practical calculations, appliance-level analysis and personal
+      outage records.
     </p>
   </div>
 
+  <h3 class="section-title">The Problem in Karachi</h3>
+
+  <div class="card" style="margin-bottom:17px">
+    <p class="muted" style="font-size:11px;line-height:1.85">
+      Electricity management can be difficult for households. Families may
+      struggle to understand which appliances contribute most to their
+      consumption, estimate their electricity expenses, or maintain a useful
+      record of interruptions in their electricity supply.
+    </p>
+
+    <ul class="problem-list">
+      <li>Households may not have a clear picture of appliance-level electricity usage.</li>
+      <li>Estimating electricity expenses can be confusing when consumption and rates are not considered together.</li>
+      <li>Families may find it difficult to identify practical energy-saving opportunities.</li>
+      <li>Personal outage observations can be difficult to organize and review over time.</li>
+    </ul>
+  </div>
+
+  <h3 class="section-title">How Bijli Buddy Helps</h3>
+
   <div class="about-grid">
 
-    <div class="card about-card">
-      <h3>⚡ Energy Awareness</h3>
-      <p>Understand household electricity consumption through a simple dashboard and illustrative monthly energy charts.</p>
-    </div>
+    <article class="card about-card">
+      <h3>⚡ Consumption Dashboard</h3>
+      <p>Combines appliance-based estimates with historical monthly records to help users understand household energy consumption.</p>
+    </article>
 
-    <div class="card about-card">
-      <h3>₨ Bill Estimation</h3>
-      <p>Estimate electricity costs using user-provided consumption and electricity rates, without pretending to know official tariffs.</p>
-    </div>
+    <article class="card about-card">
+      <h3>₨ Bill Calculator</h3>
+      <p>Calculates estimated electricity energy costs using user-entered kWh and PKR per kWh values.</p>
+    </article>
 
-    <div class="card about-card">
-      <h3>✦ Smart Recommendations</h3>
-      <p>Analyze appliance usage and receive practical suggestions using a transparent rule-based recommendation engine.</p>
-    </div>
+    <article class="card about-card">
+      <h3>✦ Energy Advisor</h3>
+      <p>Uses appliance inputs to identify relatively high-consuming devices and provide practical efficiency recommendations.</p>
+    </article>
 
-    <div class="card about-card">
-      <h3>◷ Outage Tracking</h3>
-      <p>Maintain a personal record of electricity outages and review previously entered schedules.</p>
-    </div>
+    <article class="card about-card">
+      <h3>◷ Outage Tracker</h3>
+      <p>Lets users maintain, edit and review personal records of electricity interruptions in their neighborhoods.</p>
+    </article>
 
   </div>
 
-  <div class="info-banner">
-    <span style="font-size:22px">🔒</span>
-    <div>
-      <strong>Privacy & Data Storage</strong>
-      <p>Your saved settings, appliance usage and outage records are stored locally in your browser using localStorage. No account, external API or remote database is required.</p>
+  <h3 class="section-title" style="margin-top:23px">Technology</h3>
+
+  <div class="card">
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Frontend</h3>
+        <p>HTML5, CSS3 and vanilla JavaScript.</p>
+      </div>
+      <div class="about-card">
+        <h3>Data Persistence</h3>
+        <p>Browser localStorage, without a remote database.</p>
+      </div>
+      <div class="about-card">
+        <h3>Analysis</h3>
+        <p>Deterministic calculations and rule-based recommendation logic.</p>
+      </div>
+      <div class="about-card">
+        <h3>Deployment</h3>
+        <p>Runs directly in a modern web browser.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-title" style="margin-top:23px">Limitations and Transparency</h3>
+
+  <div class="card">
+    <ul class="problem-list">
+      <li>Dashboard sample values are illustrative and are clearly distinguished from user-entered records.</li>
+      <li>Appliance consumption is estimated from user-entered wattage and operating hours, not measured using a physical smart meter.</li>
+      <li>Bill calculations do not include official tariff slabs, taxes, surcharges or other utility charges.</li>
+      <li>The recommendation engine is rule-based and is not an actual AI or machine-learning model.</li>
+      <li>Outage records are user-managed. No real-time K-Electric schedule or official outage verification is available.</li>
+      <li>Data is stored locally in the current browser. It does not automatically synchronize across devices.</li>
+    </ul>
+  </div>
+
+  <h3 class="section-title" style="margin-top:23px">Data Management</h3>
+
+  <div class="card">
+    <div class="settings-row">
+      <div>
+        <h3>Reset Demonstration Data</h3>
+        <p>Restore the original appliance examples, demo history and sample outage records. This also removes user-created local records.</p>
+      </div>
+      <button class="btn btn-danger" id="resetBtn" type="button">↻ Reset Demo Data</button>
     </div>
   </div>
 
   <footer>
-    Bijli Buddy – Smart Home Energy Assistant<br>
-    Built with HTML, CSS and Vanilla JavaScript.<br>
-    All demonstration values are illustrative and are not official utility information.
+    Bijli Buddy — Smart Home Energy Assistant<br>
+    CodeStorm Karachi 2026 · Power at Home<br>
+    Built with HTML, CSS and Vanilla JavaScript.
   </footer>
+
 </section>
+
+<footer>
+  Bijli Buddy · Smart Home Energy Assistant · Demonstration prototype<br>
+  Not affiliated with or connected to K-Electric.
+</footer>
 
 </main>
 </div>
 
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
 
-// ======================================
-// STORAGE AND APPLICATION CONFIGURATION
-// ======================================
+/* ==========================================
+   1. CONFIGURATION AND DEFAULT DEMONSTRATION
+========================================== */
 
-const STORAGE_KEY = "bijliBuddyDataV1";
+const STORAGE_KEY = "bijliBuddyCodeStorm2026";
 
-const defaultData = {
-  appliances: [
-    {name:"Air Conditioner", icon:"❄️", watts:1500, hours:6},
-    {name:"Refrigerator", icon:"🧊", watts:150, hours:12},
-    {name:"Ceiling Fan", icon:"🌀", watts:75, hours:10},
-    {name:"LED Lights", icon:"💡", watts:10, hours:6},
-    {name:"Television", icon:"📺", watts:100, hours:4},
-    {name:"Washing Machine", icon:"🧺", watts:500, hours:1}
-  ],
-  outages: []
-};
+const DEFAULT_RATE = 50;
+
+function makeId() {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") {
+    return window.crypto.randomUUID();
+  }
+  return "bb-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+}
+
+function monthKey(offset = 0) {
+  const date = new Date();
+  date.setDate(1);
+  date.setMonth(date.getMonth() + offset);
+
+  return date.getFullYear() + "-" +
+    String(date.getMonth() + 1).padStart(2,"0");
+}
+
+function makeDefaultHistory() {
+  const values = [285,310,330,295,370];
+
+  return values.map((units,index) => ({
+    month:monthKey(index-5),
+    units,
+    demo:true
+  }));
+}
+
+function makeDefaultData() {
+  return {
+    version:1,
+    rate:DEFAULT_RATE,
+
+    appliances:[
+      {id:"ac",name:"Air Conditioner",icon:"❄️",watts:1500,hours:6,demo:true},
+      {id:"fridge",name:"Refrigerator",icon:"🧊",watts:150,hours:12,demo:true},
+      {id:"fan",name:"Ceiling Fan",icon:"🌀",watts:75,hours:10,demo:true},
+      {id:"lights",name:"LED Lights",icon:"💡",watts:10,hours:6,demo:true},
+      {id:"tv",name:"Television",icon:"📺",watts:100,hours:4,demo:true},
+      {id:"washing",name:"Washing Machine",icon:"🧺",watts:500,hours:1,demo:true}
+    ],
+
+    history:makeDefaultHistory(),
+
+    outages:[]
+  };
+}
 
 function loadData() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  const defaults = makeDefaultData();
 
-    if (!saved || typeof saved !== "object") return structuredClone(defaultData);
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if (!raw) return defaults;
+
+    const parsed = JSON.parse(raw);
+
+    if (!parsed || typeof parsed !== "object") return defaults;
 
     return {
-      appliances: Array.isArray(saved.appliances)
-        ? saved.appliances
-        : structuredClone(defaultData.appliances),
-      outages: Array.isArray(saved.outages) ? saved.outages : []
+      version:1,
+      rate:validNumber(parsed.rate,DEFAULT_RATE,0,100000),
+      appliances:Array.isArray(parsed.appliances)
+        ? parsed.appliances.filter(isValidAppliance).slice(0,100)
+        : defaults.appliances,
+      history:Array.isArray(parsed.history)
+        ? parsed.history.filter(isValidHistory).slice(-120)
+        : defaults.history,
+      outages:Array.isArray(parsed.outages)
+        ? parsed.outages.filter(isValidOutage).slice(0,500)
+        : []
     };
-  } catch {
-    return structuredClone(defaultData);
+
+  } catch (error) {
+    console.warn("Bijli Buddy storage could not be read.",error);
+    return defaults;
   }
+}
+
+function validNumber(value,fallback,min,max) {
+  const number = Number(value);
+
+  if (!Number.isFinite(number) || number < min || number > max) {
+    return fallback;
+  }
+
+  return number;
+}
+
+function isValidAppliance(a) {
+  return a &&
+    typeof a.id === "string" &&
+    typeof a.name === "string" &&
+    typeof a.icon === "string" &&
+    Number.isFinite(a.watts) &&
+    a.watts >= 0 &&
+    Number.isFinite(a.hours) &&
+    a.hours >= 0 &&
+    a.hours <= 24;
+}
+
+function isValidHistory(h) {
+  return h &&
+    typeof h.month === "string" &&
+    /^\d{4}-\d{2}$/.test(h.month) &&
+    Number.isFinite(h.units) &&
+    h.units >= 0;
+}
+
+function isValidOutage(o) {
+  return o &&
+    typeof o.id === "string" &&
+    typeof o.date === "string" &&
+    typeof o.area === "string" &&
+    typeof o.start === "string" &&
+    typeof o.end === "string";
 }
 
 let data = loadData();
 
 function saveData() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch {
-    showToast("Unable to save. Check browser storage settings.");
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    return true;
+  } catch (error) {
+    console.error("Storage error:",error);
+    showToast("Could not save data. Check browser storage permissions.");
+    return false;
   }
 }
 
-// ======================================
-// NAVIGATION
-// ======================================
+/* ==========================================
+   2. GENERAL HELPERS
+========================================== */
 
-const titles = {
-  dashboard: "Energy Dashboard",
-  calculator: "Electricity Bill Calculator",
-  advisor: "Smart Energy Advisor",
-  outages: "Load-Shedding Tracker",
-  about: "About Bijli Buddy"
-};
+const $ = id => document.getElementById(id);
 
-document.querySelectorAll(".nav-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    const page = button.dataset.page;
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
 
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-
-    button.classList.add("active");
-    document.getElementById(page).classList.add("active");
-    document.getElementById("pageTitle").textContent = titles[page];
-
-    if (page === "dashboard") renderChart();
-    if (page === "advisor") renderAppliances();
-    if (page === "outages") renderOutages();
+function formatNumber(value,digits=2) {
+  return Number(value).toLocaleString("en-PK",{
+    maximumFractionDigits:digits
   });
-});
+}
 
-// ======================================
-// TOAST NOTIFICATION
-// ======================================
+function formatPKR(value) {
+  return "PKR " + formatNumber(value);
+}
+
+function validInput(id,min,max) {
+  const input = $(id);
+  const value = Number(input.value);
+
+  if (
+    input.value.trim() === "" ||
+    !Number.isFinite(value) ||
+    value < min ||
+    value > max
+  ) {
+    input.setAttribute("aria-invalid","true");
+    input.focus();
+    showToast("Please enter a valid value for " + id + ".");
+    return null;
+  }
+
+  input.removeAttribute("aria-invalid");
+  return value;
+}
 
 let toastTimer;
 
 function showToast(message) {
-  const toast = document.getElementById("toast");
+  const toast = $("toast");
   toast.textContent = message;
   toast.classList.add("show");
 
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2700);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  },2800);
 }
 
-function formatPKR(value) {
-  return "PKR " + Number(value).toLocaleString("en-PK", {
-    maximumFractionDigits: 2
+function setLoading(button,loading,label) {
+  if (loading) {
+    button.dataset.originalText = button.textContent;
+    button.textContent = label || "Processing...";
+    button.disabled = true;
+    button.classList.add("loading");
+  } else {
+    button.textContent = button.dataset.originalText || label || "Submit";
+    button.disabled = false;
+    button.classList.remove("loading");
+  }
+}
+
+function dailyKwh(appliance) {
+  return appliance.watts * appliance.hours / 1000;
+}
+
+function totalDailyKwh() {
+  return data.appliances.reduce((sum,a) => sum + dailyKwh(a),0);
+}
+
+function totalMonthlyKwh() {
+  return totalDailyKwh() * 30;
+}
+
+function highestAppliance() {
+  return [...data.appliances].sort(
+    (a,b) => dailyKwh(b)-dailyKwh(a)
+  )[0] || null;
+}
+
+function dateLabel(date) {
+  if (!date) return "—";
+
+  const parsed = new Date(date + "T12:00:00");
+
+  if (Number.isNaN(parsed.getTime())) return date;
+
+  return parsed.toLocaleDateString("en-PK",{
+    day:"numeric",
+    month:"short",
+    year:"numeric"
   });
 }
 
-// ======================================
-// DASHBOARD
-// ======================================
+function monthLabel(key) {
+  const parts = key.split("-");
+  const date = new Date(Number(parts[0]),Number(parts[1])-1,1);
 
-// Explicitly illustrative monthly consumption values.
-const chartData = [280, 315, 340, 295, 360, 390, 350];
+  return date.toLocaleDateString("en-PK",{
+    month:"short",
+    year:"2-digit"
+  });
+}
+
+/* ==========================================
+   3. NAVIGATION
+========================================== */
+
+const pageMeta = {
+  dashboard:{
+    title:"Energy Dashboard",
+    subtitle:"Your household electricity overview"
+  },
+  calculator:{
+    title:"Bill Calculator",
+    subtitle:"Estimate electricity energy costs"
+  },
+  advisor:{
+    title:"Smart Energy Advisor",
+    subtitle:"Understand and improve appliance usage"
+  },
+  outages:{
+    title:"Load-Shedding Tracker",
+    subtitle:"Manage personal electricity outage records"
+  },
+  about:{
+    title:"About Bijli Buddy",
+    subtitle:"Power at Home · CodeStorm Karachi 2026"
+  }
+};
+
+function showPage(page) {
+  if (!pageMeta[page]) return;
+
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.toggle("active",section.id === page);
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    const active = button.dataset.page === page;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-current",active ? "page" : "false");
+  });
+
+  $("pageTitle").textContent = pageMeta[page].title;
+  $("pageSubtitle").textContent = pageMeta[page].subtitle;
+
+  if (page === "dashboard") renderDashboard();
+  if (page === "advisor") renderAppliances();
+  if (page === "outages") renderOutages();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click",() => {
+    showPage(button.dataset.page);
+  });
+});
+
+/* ==========================================
+   4. DASHBOARD AND INTERACTIVE CHART
+========================================== */
+
+function getChartData() {
+  const current = monthKey();
+  const currentUnits = totalMonthlyKwh();
+
+  const historical = new Map(
+    data.history.map(item => [item.month,item])
+  );
+
+  const result = [];
+
+  for (let i=5;i>=0;i--) {
+    const key = monthKey(-i);
+
+    if (key === current) {
+      result.push({
+        month:key,
+        units:currentUnits,
+        demo:false,
+        current:true
+      });
+    } else {
+      const record = historical.get(key);
+
+      if (record) {
+        result.push({
+          month:key,
+          units:record.units,
+          demo:record.demo,
+          current:false
+        });
+      } else {
+        result.push({
+          month:key,
+          units:0,
+          demo:false,
+          current:false,
+          missing:true
+        });
+      }
+    }
+  }
+
+  return result;
+}
 
 function renderChart() {
-  const svg = document.getElementById("energyChart");
+  const svg = $("energyChart");
+  const records = getChartData();
 
-  const width = 600;
-  const height = 240;
-  const left = 42;
-  const right = 15;
-  const top = 15;
-  const bottom = 32;
+  const width=650;
+  const height=250;
+  const left=45;
+  const right=14;
+  const top=16;
+  const bottom=34;
 
-  const max = 450;
-  const chartHeight = height - top - bottom;
-  const chartWidth = width - left - right;
+  const plotWidth=width-left-right;
+  const plotHeight=height-top-bottom;
 
-  let output = "";
+  const highest=Math.max(
+    100,
+    ...records.map(item=>item.units)
+  );
 
-  for (let value = 0; value <= max; value += 150) {
-    const y = top + chartHeight - value / max * chartHeight;
+  const max=Math.ceil(highest/100)*100;
+  const step=max/4;
 
-    output += `
+  let output="";
+
+  for (let i=0;i<=4;i++) {
+    const value=step*i;
+    const y=top+plotHeight-(value/max)*plotHeight;
+
+    output+=`
       <line x1="${left}" y1="${y}" x2="${width-right}" y2="${y}"
-        stroke="rgba(255,255,255,.08)" stroke-dasharray="4 5"/>
-      <text x="${left-9}" y="${y+4}" text-anchor="end" class="chart-label">${value}</text>
+        stroke="rgba(255,255,255,.09)" stroke-dasharray="4 5"/>
+      <text x="${left-9}" y="${y+3}" text-anchor="end"
+        fill="#94a3b8" font-size="10">${formatNumber(value,0)}</text>
     `;
   }
 
-  const labels = ["Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const gap = chartWidth / labels.length;
-  const barWidth = gap * .48;
+  const gap=plotWidth/records.length;
+  const barWidth=gap*.47;
 
-  chartData.forEach((value, i) => {
-    const x = left + gap * i + (gap-barWidth)/2;
-    const barHeight = value / max * chartHeight;
-    const y = top + chartHeight - barHeight;
+  records.forEach((record,index)=>{
+    const barHeight=record.units/max*plotHeight;
+    const x=left+index*gap+(gap-barWidth)/2;
+    const y=top+plotHeight-barHeight;
 
-    output += `
-      <rect x="${x}" y="${y}" width="${barWidth}" height="${barHeight}"
-        rx="5" fill="${i === chartData.length-1 ? '#facc15' : '#64748b'}">
-        <title>${labels[i]}: ${value} kWh (demo)</title>
-      </rect>
-      <text x="${x+barWidth/2}" y="${height-9}" text-anchor="middle" class="chart-label">${labels[i]}</text>
+    const fill=record.current
+      ? "#facc15"
+      : record.missing
+        ? "#34445b"
+        : "#64748b";
+
+    const label=monthLabel(record.month);
+
+    output+=`
+      <rect
+        x="${x.toFixed(1)}"
+        y="${y.toFixed(1)}"
+        width="${barWidth.toFixed(1)}"
+        height="${Math.max(2,barHeight).toFixed(1)}"
+        rx="5"
+        fill="${fill}"
+        tabindex="0"
+        role="button"
+        aria-label="${label}: ${formatNumber(record.units)} kWh"
+        data-index="${index}"
+      />
+      <text
+        x="${(x+barWidth/2).toFixed(1)}"
+        y="${height-10}"
+        text-anchor="middle"
+        fill="#94a3b8"
+        font-size="10"
+      >${label}</text>
     `;
   });
 
-  svg.innerHTML = output;
+  svg.innerHTML=output;
+
+  svg.querySelectorAll("rect[data-index]").forEach(bar=>{
+    const showDetails=()=>{
+      const record=records[Number(bar.dataset.index)];
+
+      let source=record.current
+        ? "Current estimate based on appliance inputs"
+        : record.demo
+          ? "Historical demonstration data"
+          : record.missing
+            ? "No historical record available"
+            : "Your saved historical record";
+
+      $("chartDetail").textContent =
+        monthLabel(record.month)+": "+
+        formatNumber(record.units)+" kWh · "+source;
+    };
+
+    bar.addEventListener("click",showDetails);
+    bar.addEventListener("keydown",event=>{
+      if(event.key==="Enter" || event.key===" ") {
+        event.preventDefault();
+        showDetails();
+      }
+    });
+  });
 }
 
-function updateDashboard() {
-  // Demonstration dashboard values.
-  document.getElementById("dashKwh").textContent = "350";
-  document.getElementById("dashBill").textContent = "17,500";
-  document.getElementById("dashAppliances").textContent = data.appliances.length;
+function renderDashboard() {
+  const monthly=totalMonthlyKwh();
+  const bill=monthly*data.rate;
+  const highest=highestAppliance();
+
+  $("dashKwh").textContent=formatNumber(monthly);
+  $("dashBill").textContent=formatPKR(bill);
+  $("dashAppliances").textContent=data.appliances.length;
+
+  $("dashHighest").textContent=highest
+    ? highest.name
+    : "None";
+
+  $("dashHighestNote").textContent=highest
+    ? formatNumber(dailyKwh(highest))+" kWh/day estimated"
+    : "Add appliances in Energy Advisor";
+
+  $("dashboardRate").value=data.rate;
 
   renderChart();
 }
 
-// ======================================
-// BILL CALCULATOR
-// ======================================
+/* Monthly history form */
 
-document.getElementById("billForm").addEventListener("submit", event => {
+$("historyForm").addEventListener("submit",event=>{
   event.preventDefault();
 
-  const units = Number(document.getElementById("units").value);
-  const rate = Number(document.getElementById("rate").value);
+  const month=$("historyMonth").value;
+  const units=validInput("historyUnits",0,1000000);
 
-  if (!Number.isFinite(units) || !Number.isFinite(rate) ||
-      units < 0 || rate < 0 ||
-      document.getElementById("units").value.trim() === "" ||
-      document.getElementById("rate").value.trim() === "") {
-    showToast("Please enter valid non-negative numbers.");
+  if(!month || units===null) return;
+
+  if(month===monthKey()) {
+    showToast("Current month is calculated from your appliance usage.");
     return;
   }
 
-  const total = units * rate;
+  const existing=data.history.find(item=>item.month===month);
 
-  document.getElementById("billAmount").textContent = formatPKR(total);
-
-  document.getElementById("billBreakdown").textContent =
-    `${units.toLocaleString()} kWh × PKR ${rate.toLocaleString()} per kWh = ${formatPKR(total)}. This is an estimated energy cost before additional charges.`;
-
-  document.getElementById("billResult").classList.add("show");
-});
-
-// ======================================
-// SMART ENERGY ADVISOR
-// ======================================
-
-function renderAppliances() {
-  const container = document.getElementById("applianceGrid");
-
-  container.innerHTML = "";
-
-  data.appliances.forEach((appliance, index) => {
-    const item = document.createElement("div");
-    item.className = "appliance";
-
-    const head = document.createElement("div");
-    head.className = "appliance-head";
-
-    const name = document.createElement("strong");
-    name.textContent = appliance.name;
-
-    const icon = document.createElement("span");
-    icon.textContent = appliance.icon;
-
-    head.append(name, icon);
-
-    const wattGroup = document.createElement("div");
-    wattGroup.className = "form-group";
-
-    const wattLabel = document.createElement("label");
-    wattLabel.textContent = "Power (Watts)";
-
-    const wattInput = document.createElement("input");
-    wattInput.type = "number";
-    wattInput.min = "0";
-    wattInput.max = "100000";
-    wattInput.step = "any";
-    wattInput.value = appliance.watts;
-    wattInput.setAttribute("aria-label", appliance.name + " power in watts");
-
-    wattInput.addEventListener("change", () => {
-      const value = Number(wattInput.value);
-
-      if (!Number.isFinite(value) || value < 0 || value > 100000) {
-        wattInput.value = data.appliances[index].watts;
-        showToast("Enter a valid power rating.");
-        return;
-      }
-
-      data.appliances[index].watts = value;
-      saveData();
-    });
-
-    const hoursGroup = document.createElement("div");
-    hoursGroup.className = "form-group";
-
-    const hoursLabel = document.createElement("label");
-    hoursLabel.textContent = "Daily Usage (Hours)";
-
-    const hoursInput = document.createElement("input");
-    hoursInput.type = "number";
-    hoursInput.min = "0";
-    hoursInput.max = "24";
-    hoursInput.step = "0.5";
-    hoursInput.value = appliance.hours;
-    hoursInput.setAttribute("aria-label", appliance.name + " daily usage hours");
-
-    hoursInput.addEventListener("change", () => {
-      const value = Number(hoursInput.value);
-
-      if (!Number.isFinite(value) || value < 0 || value > 24) {
-        hoursInput.value = data.appliances[index].hours;
-        showToast("Daily hours must be between 0 and 24.");
-        return;
-      }
-
-      data.appliances[index].hours = value;
-      saveData();
-    });
-
-    const hint = document.createElement("small");
-    hint.textContent = "Estimated operating time per day.";
-
-    wattGroup.append(wattLabel, wattInput);
-    hoursGroup.append(hoursLabel, hoursInput, hint);
-
-    item.append(head, wattGroup, hoursGroup);
-    container.appendChild(item);
-  });
-}
-
-function generateRecommendations() {
-  const appliances = data.appliances;
-  const recommendations = [];
-
-  const energy = appliance =>
-    appliance.watts * appliance.hours / 1000;
-
-  const totalDaily = appliances.reduce((sum, a) => sum + energy(a), 0);
-
-  const ac = appliances.find(a => a.name === "Air Conditioner");
-
-  if (ac && ac.hours >= 5 && ac.watts > 0) {
-    recommendations.push({
-      title: "Optimize air conditioner usage",
-      text: "Your AC operates for " + ac.hours +
-        " hours daily. Consider using a comfortable thermostat setting, cleaning filters regularly, and closing doors and windows while cooling."
+  if(existing) {
+    existing.units=units;
+    existing.demo=false;
+  } else {
+    data.history.push({
+      month,
+      units,
+      demo:false
     });
   }
-
-  const lights = appliances.find(a => a.name === "LED Lights");
-
-  if (lights && lights.hours >= 6) {
-    recommendations.push({
-      title: "Reduce unnecessary lighting",
-      text: "Your lighting usage is estimated at " + lights.hours +
-        " hours daily. Switch off lights in unoccupied rooms and make use of daylight when possible."
-    });
-  }
-
-  const fridge = appliances.find(a => a.name === "Refrigerator");
-
-  if (fridge && fridge.watts > 0) {
-    recommendations.push({
-      title: "Improve refrigerator efficiency",
-      text: "Avoid frequent door opening, allow proper ventilation around the refrigerator, and check that the door seals work properly."
-    });
-  }
-
-  const fans = appliances.find(a => a.name === "Ceiling Fan");
-
-  if (fans && fans.hours >= 8) {
-    recommendations.push({
-      title: "Manage fan operation",
-      text: "Your fans operate for " + fans.hours +
-        " hours daily. Switch them off in empty rooms and consider efficient fan models when replacing old appliances."
-    });
-  }
-
-  const washing = appliances.find(a => a.name === "Washing Machine");
-
-  if (washing && washing.hours > 1) {
-    recommendations.push({
-      title: "Plan washing machine use",
-      text: "Consider washing full loads where appropriate and using suitable energy-efficient wash settings."
-    });
-  }
-
-  if (totalDaily > 15) {
-    recommendations.push({
-      title: "Review overall consumption",
-      text: "Your estimated household appliance consumption is relatively high. Review the operating hours and power ratings of the largest energy-consuming devices."
-    });
-  }
-
-  if (totalDaily === 0) {
-    recommendations.push({
-      title: "Enter your appliance usage",
-      text: "Set realistic appliance operating hours and power ratings to receive useful energy-saving recommendations."
-    });
-  }
-
-  if (recommendations.length === 0) {
-    recommendations.push({
-      title: "Keep monitoring your usage",
-      text: "Your current estimated appliance usage does not trigger any specific high-usage rules. Continue switching off unnecessary devices and reviewing your electricity consumption."
-    });
-  }
-
-  return {totalDaily, recommendations};
-}
-
-document.getElementById("analyzeBtn").addEventListener("click", () => {
-  const result = generateRecommendations();
-
-  document.getElementById("dailyEnergy").textContent =
-    result.totalDaily.toFixed(2) + " kWh/day";
-
-  document.getElementById("monthlyEnergy").textContent =
-    "Estimated monthly consumption: " +
-    (result.totalDaily * 30).toFixed(2) +
-    " kWh, assuming the same usage every day. This is an appliance-based estimate, not a meter reading.";
-
-  const container = document.getElementById("recommendations");
-  container.innerHTML = "";
-
-  result.recommendations.forEach(rec => {
-    const card = document.createElement("div");
-    card.className = "recommendation";
-
-    const title = document.createElement("h4");
-    title.innerHTML = '<span class="rec-icon">✦</span>';
-    title.appendChild(document.createTextNode(rec.title));
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = rec.text;
-
-    card.append(title, paragraph);
-    container.appendChild(card);
-  });
-
-  document.getElementById("advisorResult").classList.add("show");
 
   saveData();
+  renderDashboard();
+
+  $("historyForm").reset();
+  showToast("Monthly consumption record saved.");
 });
 
-// ======================================
-// LOAD SHEDDING TRACKER
-// ======================================
+/* Dashboard rate settings */
 
-const demoOutages = [
-  {
-    id:"demo-1",
-    date:"2026-12-24",
-    area:"Example Neighborhood A",
-    start:"14:00",
-    end:"15:00",
-    notes:"Fictional demonstration schedule",
-    demo:true
-  },
-  {
-    id:"demo-2",
-    date:"2026-12-25",
-    area:"Example Neighborhood B",
-    start:"18:00",
-    end:"19:00",
-    notes:"Fictional demonstration schedule",
-    demo:true
-  }
-];
+$("settingsForm").addEventListener("submit",event=>{
+  event.preventDefault();
 
-function renderOutages() {
-  const container = document.getElementById("outageList");
-  container.innerHTML = "";
+  const rate=validInput("dashboardRate",0,100000);
 
-  const all = [
-    ...demoOutages,
-    ...data.outages
-  ].sort((a,b) =>
-    (a.date + a.start).localeCompare(b.date + b.start)
-  );
+  if(rate===null) return;
 
-  if (all.length === 0) {
-    container.innerHTML = '<div class="empty">No outage schedules recorded yet.</div>';
+  data.rate=rate;
+  saveData();
+  renderDashboard();
+
+  showToast("Dashboard rate updated.");
+});
+
+/* ==========================================
+   5. BILL CALCULATOR
+========================================== */
+
+$("billForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const button=$("calculateBtn");
+
+  const units=validInput("units",0,1000000);
+  const rate=validInput("rate",0,100000);
+
+  if(units===null || rate===null) return;
+
+  setLoading(button,true,"Calculating...");
+
+  setTimeout(()=>{
+    const total=units*rate;
+
+    $("billAmount").textContent=formatPKR(total);
+    $("breakUnits").textContent=formatNumber(units)+" kWh";
+    $("breakRate").textContent=formatPKR(rate)+" / kWh";
+    $("breakFormula").textContent=
+      formatNumber(units)+" × "+formatNumber(rate);
+    $("breakTotal").textContent=formatPKR(total);
+
+    $("billResult").classList.add("show");
+
+    setLoading(button,false);
+    showToast("Electricity cost calculated.");
+  },180);
+});
+
+/* ==========================================
+   6. APPLIANCE MANAGER
+========================================== */
+
+function renderAppliances() {
+  const container=$("applianceGrid");
+  container.innerHTML="";
+
+  if(data.appliances.length===0) {
+    container.innerHTML=`
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-icon">🔌</div>
+        <h3>No appliances added</h3>
+        <p>Add an appliance to begin calculating household consumption.</p>
+      </div>
+    `;
     return;
   }
 
-  all.forEach(outage => {
-    const item = document.createElement("div");
-    item.className = "outage";
+  data.appliances.forEach(appliance=>{
+    const item=document.createElement("article");
+    item.className="appliance";
 
-    const details = document.createElement("div");
+    const top=document.createElement("div");
+    top.className="appliance-top";
 
-    const title = document.createElement("h4");
-    title.textContent = outage.area;
+    const title=document.createElement("div");
+    title.className="appliance-name";
+    title.textContent=appliance.name;
 
-    const date = document.createElement("p");
-    date.textContent =
-      new Date(outage.date + "T12:00:00").toLocaleDateString(
-        "en-PK",
-        {day:"numeric",month:"short",year:"numeric"}
-      );
+    const icon=document.createElement("span");
+    icon.className="appliance-emoji";
+    icon.textContent=appliance.icon;
 
-    const time = document.createElement("p");
-    time.textContent = outage.start + " – " + outage.end;
+    top.append(title,icon);
 
-    const note = document.createElement("p");
-    note.textContent = outage.notes || "No additional notes.";
+    const wattGroup=document.createElement("div");
+    wattGroup.className="form-group";
 
-    details.append(title,date,time,note);
+    const wattLabel=document.createElement("label");
+    wattLabel.textContent="Power rating (Watts)";
 
-    const actions = document.createElement("div");
+    const wattInput=document.createElement("input");
+    wattInput.type="number";
+    wattInput.min="0";
+    wattInput.max="100000";
+    wattInput.step="any";
+    wattInput.value=appliance.watts;
+    wattInput.setAttribute("aria-label",appliance.name+" power in watts");
 
-    const tag = document.createElement("span");
-    tag.className = "demo-label";
-    tag.textContent = outage.demo ? "DEMO" : "MY RECORD";
+    wattInput.addEventListener("change",()=>{
+      const value=Number(wattInput.value);
 
-    actions.appendChild(tag);
+      if(wattInput.value.trim()==="" ||
+        !Number.isFinite(value) ||
+        value<0 || value>100000) {
+        wattInput.value=appliance.watts;
+        showToast("Enter a valid wattage between 0 and 100,000.");
+        return;
+      }
 
-    if (!outage.demo) {
-      const deleteButton = document.createElement("button");
-      deleteButton.className = "delete-btn";
-      deleteButton.textContent = "Delete";
+      appliance.watts=value;
+      appliance.demo=false;
+      saveData();
+      renderAppliances();
+      renderDashboard();
+    });
 
-      deleteButton.addEventListener("click", () => {
-        if (!confirm("Delete this outage record?")) return;
+    const hoursGroup=document.createElement("div");
+    hoursGroup.className="form-group";
 
-        data.outages = data.outages.filter(o => o.id !== outage.id);
-        saveData();
-        renderOutages();
-        showToast("Outage record deleted.");
-      });
+    const hoursLabel=document.createElement("label");
+    hoursLabel.textContent="Operating hours per day";
 
-      actions.appendChild(deleteButton);
-    }
+    const hoursInput=document.createElement("input");
+    hoursInput.type="number";
+    hoursInput.min="0";
+    hoursInput.max="24";
+    hoursInput.step="0.25";
+    hoursInput.value=appliance.hours;
+    hoursInput.setAttribute("aria-label",appliance.name+" daily operating hours");
 
-    item.append(details,actions);
+    hoursInput.addEventListener("change",()=>{
+      const value=Number(hoursInput.value);
+
+      if(hoursInput.value.trim()==="" ||
+        !Number.isFinite(value) ||
+        value<0 || value>24) {
+        hoursInput.value=appliance.hours;
+        showToast("Daily operating hours must be between 0 and 24.");
+        return;
+      }
+
+      appliance.hours=value;
+      appliance.demo=false;
+      saveData();
+      renderAppliances();
+      renderDashboard();
+    });
+
+    const energy=document.createElement("div");
+    energy.className="appliance-energy";
+    energy.textContent=formatNumber(dailyKwh(appliance))+" kWh/day estimated";
+
+    const deleteButton=document.createElement("button");
+    deleteButton.type="button";
+    deleteButton.className="btn btn-danger btn-sm";
+    deleteButton.textContent="Remove";
+
+    deleteButton.style.marginTop="10px";
+
+    deleteButton.addEventListener("click",()=>{
+      if(!confirm("Remove "+appliance.name+" from your appliance list?")) {
+        return;
+      }
+
+      data.appliances=data.appliances.filter(a=>a.id!==appliance.id);
+      saveData();
+      renderAppliances();
+      renderDashboard();
+      $("advisorResult").classList.remove("show");
+      showToast("Appliance removed.");
+    });
+
+    item.append(top,wattGroup,hoursGroup,energy,deleteButton);
     container.appendChild(item);
   });
 }
 
-document.getElementById("outageForm").addEventListener("submit", event => {
-  event.preventDefault();
+/* Add custom appliance */
 
-  const date = document.getElementById("outageDate").value;
-  const area = document.getElementById("outageArea").value.trim();
-  const start = document.getElementById("outageStart").value;
-  const end = document.getElementById("outageEnd").value;
-  const notes = document.getElementById("outageNotes").value.trim();
-
-  if (!date || !area || !start || !end) {
-    showToast("Please complete all required fields.");
+$("addApplianceBtn").addEventListener("click",()=>{
+  if(data.appliances.length>=100) {
+    showToast("Maximum appliance limit reached.");
     return;
   }
 
-  if (start === end) {
-    showToast("Start and end times cannot be identical.");
+  const name=prompt("Enter appliance name:");
+
+  if(name===null) return;
+
+  const cleanName=name.trim();
+
+  if(!cleanName || cleanName.length>60) {
+    showToast("Enter a name between 1 and 60 characters.");
     return;
   }
 
-  data.outages.push({
-    id: crypto.randomUUID(),
-    date,
-    area,
-    start,
-    end,
-    notes,
+  const wattsRaw=prompt("Enter appliance power rating in Watts:");
+
+  if(wattsRaw===null) return;
+
+  const watts=Number(wattsRaw);
+
+  if(wattsRaw.trim()==="" || !Number.isFinite(watts) ||
+     watts<0 || watts>100000) {
+    showToast("Enter valid wattage.");
+    return;
+  }
+
+  const hoursRaw=prompt("Enter daily operating hours (0–24):");
+
+  if(hoursRaw===null) return;
+
+  const hours=Number(hoursRaw);
+
+  if(hoursRaw.trim()==="" || !Number.isFinite(hours) ||
+     hours<0 || hours>24) {
+    showToast("Enter valid daily operating hours.");
+    return;
+  }
+
+  data.appliances.push({
+    id:makeId(),
+    name:cleanName,
+    icon:"🔌",
+    watts,
+    hours,
     demo:false
   });
 
   saveData();
-  renderOutages();
+  renderAppliances();
+  renderDashboard();
 
-  event.target.reset();
-
-  showToast("Outage schedule saved successfully.");
+  showToast("New appliance added.");
 });
 
-// ======================================
-// INITIALIZE APPLICATION
-// ======================================
+/* ==========================================
+   7. RULE-BASED ENERGY ADVISOR
+========================================== */
 
-function initializeApp() {
-  renderAppliances();
-  renderOutages();
-  updateDashboard();
+function analyzeHousehold() {
+  const appliances=[...data.appliances];
 
-  // Default date for the outage form.
-  const dateInput = document.getElementById("outageDate");
+  const totalDaily=appliances.reduce(
+    (sum,a)=>sum+dailyKwh(a),0
+  );
 
-  const localDate = new Date();
-  const year = localDate.getFullYear();
-  const month = String(localDate.getMonth()+1).padStart(2,"0");
-  const day = String(localDate.getDate()).padStart(2,"0");
+  const totalMonthly=totalDaily*30;
+  const estimatedCost=totalMonthly*data.rate;
 
-  dateInput.value = `${year}-${month}-${day}`;
+  const sorted=[...appliances].sort(
+    (a,b)=>dailyKwh(b)-dailyKwh(a)
+  );
+
+  const highest=sorted[0] || null;
+
+  const recommendations=[];
+
+  if(appliances.length===0) {
+    recommendations.push({
+      title:"Add household appliances",
+      reason:"There are currently no appliances to evaluate.",
+      advice:"Add appliances with their approximate wattage and daily operating hours to start your analysis."
+    });
+
+    return {
+      totalDaily,
+      totalMonthly,
+      estimatedCost,
+      sorted,
+      recommendations
+    };
+  }
+
+  if(totalDaily===0) {
+    recommendations.push({
+      title:"Review appliance usage inputs",
+      reason:"All saved appliances currently have zero operating hours or zero wattage.",
+      advice:"Enter realistic power ratings and daily operating hours to produce a meaningful estimate."
+    });
+  }
+
+  sorted.forEach(appliance=>{
+    const consumption=dailyKwh(appliance);
+    const share=totalDaily>0 ? consumption/totalDaily*100 : 0;
+
+    if(consumption>0 && share>=20) {
+      recommendations.push({
+        title:"Review "+appliance.name+" usage",
+        reason:appliance.name+" contributes approximately "+
+          formatNumber(share,1)+"% of your estimated appliance electricity consumption.",
+        advice:"Check whether its operating schedule can be optimized, use efficient settings and switch it off when not needed."
+      });
+    }
+  });
+
+  const ac=appliances.find(a=>
+    /air conditioner|ac unit|air conditioning/i.test(a.name)
+  );
+
+  if(ac && ac.hours>=5 && ac.watts>0) {
+    recommendations.push({
+      title:"Optimize air-conditioning operation",
+      reason:"Your air conditioner is estimated to operate for "+
+        formatNumber(ac.hours)+" hours daily.",
+      advice:"Use a comfortable thermostat setting, clean filters, keep doors and windows closed during cooling, and use fans where appropriate."
+    });
+  }
+
+  const fridge=appliances.find(a=>
+    /refrigerator|fridge/i.test(a.name)
+  );
+
+  if(fridge && fridge.hours>0) {
+    recommendations.push({
+      title:"Improve refrigerator efficiency",
+      reason:"Your refrigerator is included in your daily energy estimate.",
+      advice:"Check door seals, avoid unnecessary door opening and maintain sufficient ventilation around the appliance."
+    });
+  }
+
+  const lights=appliances.filter(a=>
+    /light|bulb|lamp/i.test(a.name)
+  );
+
+  lights.forEach(light=>{
+    if(light.hours>=5) {
+      recommendations.push({
+        title:"Review lighting schedules",
+        reason:light.name+" is estimated to operate for "+
+          formatNumber(light.hours)+" hours daily.",
+        advice:"Switch off lights in unoccupied rooms and use daylight where practical. Consider efficient LED replacements for older lighting."
+      });
+    }
+  });
+
+  const fans=appliances.filter(a=>
+    /fan/i.test(a.name)
+  );
+
+  fans.forEach(fan=>{
+    if(fan.hours>=8) {
+      recommendations.push({
+        title:"Optimize fan usage",
+        reason:fan.name+" operates for "+
+          formatNumber(fan.hours)+" hours daily.",
+        advice:"Turn off fans in empty rooms and consider efficient fan models when replacing older appliances."
+      });
+    }
+  });
+
+  const washing=appliances.find(a=>
+    /washing machine|washer/i.test(a.name)
+  );
+
+  if(washing && washing.hours>1) {
+    recommendations.push({
+      title:"Optimize washing machine operation",
+      reason:"Your washing machine is estimated to operate for more than one hour daily.",
+      advice:"Where appropriate, combine laundry into full loads and choose efficient wash cycles."
+    });
+  }
+
+  if(totalDaily>15) {
+    recommendations.push({
+      title:"Review overall household consumption",
+      reason:"The estimated appliance consumption exceeds 15 kWh per day.",
+      advice:"Prioritize the appliances contributing the largest shares and check their wattage and operating hours for accuracy."
+    });
+  }
+
+  if(recommendations.length===0) {
+    recommendations.push({
+      title:"Maintain efficient household habits",
+      reason:"No specific high-usage rules were triggered by the current appliance inputs.",
+      advice:"Continue monitoring your appliances, switch off unused devices and review your consumption periodically."
+    });
+  }
+
+  return {
+    totalDaily,
+    totalMonthly,
+    estimatedCost,
+    sorted,
+    recommendations
+  };
 }
 
-initializeApp();
+function renderAnalysis(result) {
+  $("dailyEnergy").textContent=formatNumber(result.totalDaily)+" kWh";
+  $("monthlyEnergy").textContent=formatNumber(result.totalMonthly)+" kWh";
+  $("advisorCost").textContent=formatPKR(result.estimatedCost);
+
+  const breakdown=$("consumptionBreakdown");
+  breakdown.innerHTML="";
+
+  if(result.sorted.length===0) {
+    breakdown.innerHTML=`
+      <div class="empty-state">
+        <h3>No appliance data</h3>
+        <p>Add an appliance to view the consumption breakdown.</p>
+      </div>
+    `;
+  }
+
+  result.sorted.forEach(appliance=>{
+    const consumption=dailyKwh(appliance);
+    const share=result.totalDaily>0
+      ? consumption/result.totalDaily*100
+      : 0;
+
+    const row=document.createElement("div");
+    row.style.marginBottom="14px";
+
+    const top=document.createElement("div");
+    top.style.display="flex";
+    top.style.justifyContent="space-between";
+    top.style.gap="8px";
+
+    const name=document.createElement("strong");
+    name.style.fontSize="10px";
+    name.textContent=appliance.name;
+
+    const value=document.createElement("span");
+    value.style.fontSize="10px";
+    value.style.color="var(--yellow)";
+    value.textContent=formatNumber(consumption)+" kWh/day";
+
+    top.append(name,value);
+
+    const track=document.createElement("div");
+    track.className="consumption-track";
+
+    const fill=document.createElement("div");
+    fill.className="consumption-fill";
+    fill.style.width=share+"%";
+
+    track.append(fill);
+
+    const caption=document.createElement("p");
+    caption.className="small muted";
+    caption.style.marginTop="5px";
+    caption.textContent=formatNumber(share,1)+"% of estimated appliance consumption";
+
+    row.append(top,track,caption);
+    breakdown.appendChild(row);
+  });
+
+  const recommendationContainer=$("recommendations");
+  recommendationContainer.innerHTML="";
+
+  result.recommendations.forEach(rec=>{
+    const item=document.createElement("article");
+    item.className="recommendation";
+
+    const title=document.createElement("h4");
+    title.innerHTML='<span class="yellow">✦ </span>';
+    title.appendChild(document.createTextNode(rec.title));
+
+    const reason=document.createElement("p");
+    reason.className="rec-reason";
+    reason.textContent="Why: "+rec.reason;
+
+    const advice=document.createElement("p");
+    advice.style.marginTop="7px";
+    advice.textContent="Suggestion: "+rec.advice;
+
+    item.append(title,reason,advice);
+    recommendationContainer.appendChild(item);
+  });
+
+  $("advisorResult").classList.add("show");
+}
+
+$("analyzeBtn").addEventListener("click",()=>{
+  const button=$("analyzeBtn");
+
+  setLoading(button,true,"Analyzing...");
+
+  setTimeout(()=>{
+    const result=analyzeHousehold();
+
+    renderAnalysis(result);
+    saveData();
+
+    setLoading(button,false);
+    renderDashboard();
+
+    showToast("Appliance analysis completed.");
+  },250);
+});
+
+/* ==========================================
+   8. LOAD-SHEDDING RECORD MANAGEMENT
+========================================== */
+
+const demoOutages=[
+  {
+    id:"demo-outage-1",
+    date:"2026-12-24",
+    area:"Example Area A",
+    start:"14:00",
+    end:"15:00",
+    notes:"Fictional demonstration record only.",
+    demo:true
+  },
+  {
+    id:"demo-outage-2",
+    date:"2026-12-25",
+    area:"Example Area B",
+    start:"18:00",
+    end:"19:00",
+    notes:"Fictional demonstration record only.",
+    demo:true
+  }
+];
+
+function getAllOutages() {
+  return [
+    ...demoOutages,
+    ...data.outages
+  ].sort((a,b)=>{
+    return (a.date+a.start).localeCompare(b.date+b.start);
+  });
+}
+
+function outageDuration(start,end) {
+  const [sh,sm]=start.split(":").map(Number);
+  const [eh,em]=end.split(":").map(Number);
+
+  let startMinutes=sh*60+sm;
+  let endMinutes=eh*60+em;
+
+  if(endMinutes<startMinutes) {
+    endMinutes+=1440;
+  }
+
+  return endMinutes-startMinutes;
+}
+
+function renderOutages() {
+  const container=$("outageList");
+  const records=getAllOutages();
+
+  $("outageCount").textContent=
+    records.length+" RECORD"+(records.length===1?"":"S");
+
+  container.innerHTML="";
+
+  if(records.length===0) {
+    container.innerHTML=`
+      <div class="empty-state">
+        <div class="empty-icon">◷</div>
+        <h3>No outage records yet</h3>
+        <p>Use the form above to add your first household outage record.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const tableWrap=document.createElement("div");
+  tableWrap.className="table-wrap";
+
+  const table=document.createElement("table");
+
+  table.innerHTML=`
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Neighborhood</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Duration</th>
+        <th>Record type</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  `;
+
+  const body=table.querySelector("tbody");
+
+  records.forEach(record=>{
+    const row=document.createElement("tr");
+
+    const cells=[
+      dateLabel(record.date),
+      record.area,
+      record.start,
+      record.end,
+      outageDuration(record.start,record.end)+" min",
+      record.demo?"DEMO":"PERSONAL"
+    ];
+
+    cells.forEach((value,index)=>{
+      const cell=document.createElement("td");
+      cell.textContent=value;
+
+      if(index===5) {
+        const tag=document.createElement("span");
+        tag.className=record.demo?"demo-tag":"user-tag";
+        tag.textContent=value;
+        cell.textContent="";
+        cell.appendChild(tag);
+      }
+
+      row.appendChild(cell);
+    });
+
+    const actionCell=document.createElement("td");
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    if(record.demo) {
+      const label=document.createElement("span");
+      label.className="muted small";
+      label.textContent="Sample only";
+      actions.appendChild(label);
+    } else {
+      const edit=document.createElement("button");
+      edit.type="button";
+      edit.className="btn btn-secondary btn-sm";
+      edit.textContent="Edit";
+
+      edit.addEventListener("click",()=>{
+        editOutage(record.id);
+      });
+
+      const remove=document.createElement("button");
+      remove.type="button";
+      remove.className="btn btn-danger btn-sm";
+      remove.textContent="Delete";
+
+      remove.addEventListener("click",()=>{
+        deleteOutage(record.id);
+      });
+
+      actions.append(edit,remove);
+    }
+
+    actionCell.appendChild(actions);
+    row.appendChild(actionCell);
+
+    body.appendChild(row);
+
+    if(record.notes) {
+      const notesRow=document.createElement("tr");
+      const notesCell=document.createElement("td");
+
+      notesCell.colSpan=7;
+      notesCell.style.paddingTop="0";
+      notesCell.style.color="#94a3b8";
+      notesCell.textContent="Notes: "+record.notes;
+
+      notesRow.appendChild(notesCell);
+      body.appendChild(notesRow);
+    }
+  });
+
+  tableWrap.appendChild(table);
+  container.appendChild(tableWrap);
+}
+
+function clearOutageForm() {
+  $("outageForm").reset();
+  $("editingOutageId").value="";
+  $("outageFormTitle").textContent="Add Outage Record";
+  $("saveOutageBtn").textContent="Save Record";
+  $("cancelEditBtn").hidden=true;
+  setDefaultOutageDate();
+}
+
+function setDefaultOutageDate() {
+  const now=new Date();
+
+  const local=
+    now.getFullYear()+"-"+
+    String(now.getMonth()+1).padStart(2,"0")+"-"+
+    String(now.getDate()).padStart(2,"0");
+
+  $("outageDate").value=local;
+}
+
+function editOutage(id) {
+  const record=data.outages.find(item=>item.id===id);
+
+  if(!record) {
+    showToast("Record could not be found.");
+    return;
+  }
+
+  $("editingOutageId").value=record.id;
+  $("outageDate").value=record.date;
+  $("outageArea").value=record.area;
+  $("outageStart").value=record.start;
+  $("outageEnd").value=record.end;
+  $("outageNotes").value=record.notes||"";
+
+  $("outageFormTitle").textContent="Edit Outage Record";
+  $("saveOutageBtn").textContent="Update Record";
+  $("cancelEditBtn").hidden=false;
+
+  $("outageDate").focus();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteOutage(id) {
+  const record=data.outages.find(item=>item.id===id);
+
+  if(!record) return;
+
+  if(!confirm("Are you sure you want to delete this outage record?")) {
+    return;
+  }
+
+  data.outages=data.outages.filter(item=>item.id!==id);
+
+  if($("editingOutageId").value===id) {
+    clearOutageForm();
+  }
+
+  saveData();
+  renderOutages();
+  showToast("Outage record deleted.");
+}
+
+$("outageForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const date=$("outageDate").value;
+  const area=$("outageArea").value.trim();
+  const start=$("outageStart").value;
+  const end=$("outageEnd").value;
+  const notes=$("outageNotes").value.trim();
+  const editingId=$("editingOutageId").value;
+
+  if(!date || !area || !start || !end) {
+    showToast("Complete all required outage fields.");
+    return;
+  }
+
+  if(area.length>80 || notes.length>300) {
+    showToast("Please shorten the area or notes.");
+    return;
+  }
+
+  if(start===end) {
+    showToast("Start and end times cannot be identical.");
+    return;
+  }
+
+  const existing=data.outages.find(item=>item.id===editingId);
+
+  if(editingId && !existing) {
+    showToast("The record being edited no longer exists.");
+    clearOutageForm();
+    return;
+  }
+
+  if(existing) {
+    existing.date=date;
+    existing.area=area;
+    existing.start=start;
+    existing.end=end;
+    existing.notes=notes;
+  } else {
+    data.outages.push({
+      id:makeId(),
+      date,
+      area,
+      start,
+      end,
+      notes,
+      demo:false
+    });
+  }
+
+  saveData();
+  clearOutageForm();
+  renderOutages();
+
+  showToast(existing?"Outage record updated.":"Outage record saved.");
+});
+
+$("cancelEditBtn").addEventListener("click",()=>{
+  clearOutageForm();
+  showToast("Editing cancelled.");
+});
+
+/* ==========================================
+   9. RESET DEMONSTRATION DATA
+========================================== */
+
+$("resetBtn").addEventListener("click",()=>{
+  const confirmed=confirm(
+    "Reset Bijli Buddy to its original demonstration data?\n\n"+
+    "This will replace your appliance settings, historical records, rate and personal outage records."
+  );
+
+  if(!confirmed) return;
+
+  data=makeDefaultData();
+
+  saveData();
+
+  $("billForm").reset();
+  $("billResult").classList.remove("show");
+  $("advisorResult").classList.remove("show");
+
+  clearOutageForm();
+
+  renderAppliances();
+  renderOutages();
+  renderDashboard();
+
+  showToast("Demonstration data restored successfully.");
+});
+
+/* ==========================================
+   10. INITIALIZATION
+========================================== */
+
+function initialize() {
+  setDefaultOutageDate();
+
+  $("historyMonth").value=monthKey(-1);
+
+  renderAppliances();
+  renderOutages();
+  renderDashboard();
+
+  $("dashboardRate").value=data.rate;
+}
+
+initialize();
 
 </script>
+
 </body>
 </html>
