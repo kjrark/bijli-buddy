@@ -41,7 +41,7 @@ const assert = require('node:assert/strict');
     await page.locator('#units').fill('12.5');
     await page.locator('#rate').fill('0');
     await page.locator('#billForm button[type=submit]').click();
-    await page.waitForFunction(()=>document.querySelector('#billResult').classList.contains('show') && document.querySelector('#billAmount').textContent.includes('0'));
+    await page.waitForFunction(()=>document.querySelector('#billResult').classList.contains('show') && document.querySelector('#billAmount').textContent.trim()==='PKR 0');
     assert.match(await page.locator('#billAmount').innerText(),/PKR\s*0/);
     await page.locator('#units').fill('1.2');
     await page.locator('#rate').fill('10.5');
