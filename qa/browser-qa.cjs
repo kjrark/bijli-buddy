@@ -1,5 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+fs.mkdirSync('artifacts', {recursive:true});
 
 (async () => {
   const browser = await chromium.launch({headless:true});
@@ -22,6 +24,7 @@ const assert = require('node:assert/strict');
   await page.goto('http://127.0.0.1:8080/',{waitUntil:'domcontentloaded'});
   await page.evaluate(()=>localStorage.clear());
   await page.reload({waitUntil:'domcontentloaded'});
+  await page.screenshot({path:'artifacts/dashboard.png',fullPage:true});
 
   await check('All five navigation destinations', async()=>{
     for(const id of ['dashboard','calculator','advisor','outages','about']) await nav(id);
@@ -35,6 +38,7 @@ const assert = require('node:assert/strict');
     await page.locator('#billForm button[type=submit]').click();
     await page.locator('#billResult.show').waitFor();
     assert.match(await page.locator('#billAmount').innerText(),/17,?500/);
+    await page.screenshot({path:'artifacts/bill-calculator-result.png',fullPage:true});
   });
 
   await check('Bill calculator: decimal inputs and zero value', async()=>{
@@ -100,6 +104,7 @@ const assert = require('node:assert/strict');
     await page.locator('#recommendations .recommendation').first().waitFor({timeout:3000});
     const recommendationText=await page.locator('#recommendations').evaluate(el=>el.textContent.trim());
     assert.ok(recommendationText.length>0,'at least one recommendation should contain text');
+    await page.screenshot({path:'artifacts/energy-advisor-recommendations.png',fullPage:true});
   });
 
   await check('Outage record create, edit, update and delete', async()=>{
@@ -120,6 +125,7 @@ const assert = require('node:assert/strict');
     await updated.waitFor();
     await updated.getByRole('button',{name:'Delete'}).click();
     await page.locator('#outageList tbody tr').filter({hasText:'QA Updated Area'}).waitFor({state:'detached'});
+    await page.screenshot({path:'artifacts/outage-records.png',fullPage:true});
   });
 
   await check('Outage validation rejects identical start/end time', async()=>{
