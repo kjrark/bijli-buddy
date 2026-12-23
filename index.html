@@ -2144,6 +2144,10 @@ function renderAppliances() {
     wattInput.value=appliance.watts;
     wattInput.setAttribute("aria-label",appliance.name+" power in watts");
 
+    wattLabel.htmlFor="appliance-watts-"+appliance.id;
+    wattInput.id="appliance-watts-"+appliance.id;
+    wattGroup.append(wattLabel,wattInput);
+
     wattInput.addEventListener("change",()=>{
       const value=Number(wattInput.value);
 
@@ -2175,6 +2179,10 @@ function renderAppliances() {
     hoursInput.step="0.25";
     hoursInput.value=appliance.hours;
     hoursInput.setAttribute("aria-label",appliance.name+" daily operating hours");
+
+    hoursLabel.htmlFor="appliance-hours-"+appliance.id;
+    hoursInput.id="appliance-hours-"+appliance.id;
+    hoursGroup.append(hoursLabel,hoursInput);
 
     hoursInput.addEventListener("change",()=>{
       const value=Number(hoursInput.value);
